@@ -187,12 +187,14 @@ nav.links a.nw{color:var(--gold);font-weight:700}
    LE LIVRE — mise en avant éditoriale
    ============================================================ */
 .book{position:relative;background:#07231A;color:#F2EAD8;overflow:hidden;isolation:isolate}
-.book-bg{position:absolute;inset:0;z-index:-1;background-image:url("./bg-livres.jpg");background-size:cover;background-position:right center}
+.book-bg{position:absolute;inset:0;z-index:-1;background-color:#062019;background-size:cover;background-position:right center}
+/* un seul fond chargé par appareil (économie de données) */
+@media(min-width:901px){.book-bg{background-image:url("./bg-livres.jpg")}}
 .book-bg::after{content:"";position:absolute;inset:0;background:
   linear-gradient(100deg,rgba(5,24,18,.97) 0%,rgba(6,28,21,.90) 42%,rgba(6,28,21,.62) 70%,rgba(6,28,21,.46) 100%)}
 @media(max-width:900px){
-  .book-bg{background-image:url("./bg-livres-portrait.jpg");background-position:center bottom}
-  .book-bg::after{background:linear-gradient(180deg,rgba(5,24,18,.96),rgba(6,28,21,.82) 45%,rgba(6,28,21,.72))}
+  .book-bg{background-image:url("./bg-livres-portrait.jpg");background-position:center top}
+  .book-bg::after{background:linear-gradient(180deg,rgba(5,24,18,.70) 0%,rgba(6,28,21,.88) 42%,rgba(5,24,18,.97) 100%)}
 }
 .book .wrap{padding-block:clamp(2.4rem,6vw,4.6rem)}
 .book-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(1.6rem,4vw,3.4rem);align-items:center}
