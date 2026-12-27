@@ -51,6 +51,7 @@
 
 *,*::before,*::after{box-sizing:border-box}
 html{
+  overflow-x:clip;
   scroll-behavior:smooth;
   /* empêche le navigateur de grossir le texte tout seul (source du « le site s'agrandit ») */
   -webkit-text-size-adjust:100%;
@@ -65,7 +66,8 @@ body{
   padding-right:max(0px,env(safe-area-inset-right,0px));
   padding-top:env(safe-area-inset-top,0px);
 }
-h1,h2,h3,h4{font-family:var(--f-display);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.015em;font-weight:700}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.015em;font-weight:700;overflow-wrap:break-word}
+.hero .wrap>div{min-width:0}
 p{margin:0}
 a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
@@ -171,7 +173,15 @@ nav.links a.nw{color:var(--gold);font-weight:700}
   .hero .wrap{grid-template-columns:1fr}
   .mosaic{max-width:460px}
   .mosaic figure:nth-child(2),.mosaic figure:nth-child(3){transform:none}
+  /* empilement net : mêmes largeurs, mêmes hauteurs, colonne unique */
+  .hero .cta{display:grid;grid-template-columns:minmax(0,1fr);gap:.55rem;max-width:420px;margin-top:1.4rem}
+  .hero .cta .btn{width:100%;padding-block:.92rem;font-size:1rem}
+  /* pastilles sur 2 colonnes égales au lieu d'une liste dépareillée */
+  .hero-tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;max-width:420px;margin-top:1.25rem}
+  .hero-tags span{text-align:center;font-size:.75rem;padding:.42rem .5rem;white-space:normal;line-height:1.25}
+  .hero p.lead{font-size:.99rem;line-height:1.55}
 }
+@media(min-width:901px){.hero .cta .btn{min-width:max-content}}
 
 /* --- bandeau confiance --- */
 .trust{background:var(--surface);border-bottom:1px solid var(--line)}
@@ -213,11 +223,10 @@ nav.links a.nw{color:var(--gold);font-weight:700}
 .book-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
 .book-cta .btn-line{border-color:rgba(255,255,255,.32);color:#F2EAD8;background:rgba(255,255,255,.05)}
 .book-cta .btn-line:hover{border-color:var(--gold-soft);color:#fff}
-.book-meta{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid rgba(232,196,112,.22)}
+.book-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid rgba(232,196,112,.22)}
 .book-meta div{min-width:0}
 .book-meta dt{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,234,216,.6);font-weight:700}
 .book-meta dd{margin:.15rem 0 0;font-weight:600;font-size:.95rem;color:#FBF6EA}
-.book-note{margin-top:1rem;font-size:.82rem;color:rgba(242,234,216,.6);max-width:54ch}
 
 /* visuel 3D du livre */
 .book-visual{display:grid;place-items:center;min-width:0;perspective:1400px}
@@ -244,6 +253,9 @@ nav.links a.nw{color:var(--gold);font-weight:700}
 @media(max-width:900px){
   .book-grid{grid-template-columns:1fr}
   .book-visual{order:-1;margin-bottom:.6rem}
+  .book-meta{gap:.6rem}
+  .book-meta dt{font-size:.66rem;letter-spacing:.08em}
+  .book-meta dd{font-size:.86rem}
   .book3d{width:min(240px,60vw)}
   .bk-badge{width:82px;height:82px;right:-4px;top:-10px}
   .bk-badge b{font-size:1.35rem}
@@ -537,10 +549,9 @@ footer nav a:hover{color:var(--gold-soft)}
       </div>
       <dl class="book-meta">
         <div><dt>Prix</dt><dd>Sur demande</dd></div>
-        <div><dt>Édition</dt><dd>Academy 21 — Bzzworld</dd></div>
-        <div><dt>Livraison</dt><dd>Ville à préciser</dd></div>
+        <div><dt>Édition</dt><dd>Academy 21</dd></div>
+        <div><dt>Livraison</dt><dd>À préciser</dd></div>
       </dl>
-      <p class="book-note">Les remèdes décrits dans l'ouvrage accompagnent une hygiène de vie. Ils ne remplacent pas un avis, un diagnostic ni un traitement médical.</p>
     </div>
     <div class="book-visual">
       <div class="book3d">
