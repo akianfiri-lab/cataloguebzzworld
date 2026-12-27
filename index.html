@@ -1,297 +1,569 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Catalogue Bzzworld</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0E3A2C" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1713" media="(prefers-color-scheme: dark)">
+<title>Catalogue Bzzworld — Academy 21 | Bien-être, soins, sommeil & livres</title>
+<meta name="description" content="Catalogue officiel des produits Bzzworld présentés par Academy 21 : nutrition, hygiène, soin de la peau, sommeil, et le livre « La pharmacie est dans ton assiette ». Commande simple par WhatsApp au +229 97 14 83 63.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Catalogue Bzzworld — Academy 21">
+<meta property="og:description" content="Produits Bzzworld de bien-être, d'hygiène et de sommeil, et le livre « La pharmacie est dans ton assiette » (500 remèdes naturels). Commande par WhatsApp.">
+<meta property="og:image" content="./livre-pharmacie-assiette.jpg">
+<meta property="og:locale" content="fr_BJ">
+<link rel="icon" href="./logo.png">
+<link rel="apple-touch-icon" href="./logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap">
 <style>
-/* Layout: sticky header, split hero, category chips + searchable product grid, video band, steps, FAQ, contact. Number +229 97 14 83 63 is the single contact. */
+/* ============================================================
+   Catalogue Bzzworld — page unique, mobile-first.
+   Contact unique : +229 97 14 83 63 (WhatsApp, message pré-rempli).
+   IMPORTANT : aucune mise à l'échelle forcée (zoom/canvas 800px).
+   La page est responsive réelle : viewport = largeur de l'appareil.
+   ============================================================ */
 :root{
   --bg:#F3F7F4; --surface:#FFFFFF; --surface2:#E7EFEA; --ink:#10281F; --muted:#51675D; --line:#D3E0D8;
-  --brand:#14513D; --brand-ink:#FFFFFF; --gold:#B98A2E; --wa:#1FA855; --wa-ink:#FFFFFF; --deep:#0E3A2C; --deep-ink:#EAF4EE;
+  --brand:#14513D; --brand-ink:#FFFFFF; --gold:#B98A2E; --gold-soft:#E4C878; --wa:#1FA855; --wa-ink:#FFFFFF;
+  --deep:#0E3A2C; --deep-ink:#EAF4EE;
   --shadow:0 10px 30px rgba(16,40,31,.10);
-  --f-display:'Bricolage Grotesque',Georgia,serif; --f-body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --shadow-lg:0 24px 60px rgba(9,32,24,.22);
+  --f-display:'Bricolage Grotesque',Georgia,serif;
+  --f-book:'Fraunces',Georgia,'Times New Roman',serif;
+  --f-body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r:18px; --r-lg:26px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0C1713; --surface:#14241E; --surface2:#1B3028; --ink:#E8F2EC; --muted:#9DB5A8; --line:#264236;
-  --brand:#4CC795; --brand-ink:#08241A; --gold:#D8A94A; --wa:#25B866; --deep:#071510; --deep-ink:#E8F2EC; --shadow:0 10px 30px rgba(0,0,0,.4); color-scheme:dark}}
+  --brand:#4CC795; --brand-ink:#08241A; --gold:#D8A94A; --gold-soft:#F0D79A; --wa:#25B866; --deep:#071510; --deep-ink:#E8F2EC;
+  --shadow:0 10px 30px rgba(0,0,0,.4); --shadow-lg:0 24px 60px rgba(0,0,0,.55)}}
 :root[data-theme="dark"]{
   --bg:#0C1713; --surface:#14241E; --surface2:#1B3028; --ink:#E8F2EC; --muted:#9DB5A8; --line:#264236;
-  --brand:#4CC795; --brand-ink:#08241A; --gold:#D8A94A; --wa:#25B866; --deep:#071510; --deep-ink:#E8F2EC; --shadow:0 10px 30px rgba(0,0,0,.4); color-scheme:dark}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body);padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--f-display);line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
-p{margin:0}
-a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--surface)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:999px;padding:.8rem 1.3rem;font-weight:600;text-decoration:none;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn-wa{background:var(--wa);color:var(--wa-ink)}
-.btn-main{background:var(--brand);color:var(--brand-ink)}
-.btn-line{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
-.btn-sm{padding:.55rem .95rem;font-size:.9rem}
-/* header */
-.topbar{background:var(--deep);color:var(--deep-ink);font-size:.85rem}
-.topbar .wrap{display:flex;gap:1rem;justify-content:space-between;align-items:center;padding-block:.5rem;flex-wrap:wrap}
-.topbar a{text-decoration:none;font-weight:600}
-header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--surface);border-bottom:1px solid var(--line)}
-header.nav .wrap{display:flex;align-items:center;gap:1rem;padding-block:.7rem}
-.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:var(--f-display);font-weight:700;font-size:1.15rem;margin-right:auto;min-width:0}
-.logo i{width:38px;height:38px;border-radius:11px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-style:normal;font-size:.95rem;flex:none}
-.logo small{display:block;font-family:var(--f-body);font-weight:500;font-size:.68rem;color:var(--muted);letter-spacing:.04em}
-.logo img.lg{width:44px;height:44px;border-radius:12px;background:#fff;object-fit:contain;padding:3px;flex:none;border:1px solid var(--line)}
-.pc{object-fit:contain!important}
-.vcard .thumb img{width:100%;height:100%;display:block;object-fit:cover}
-nav.links{display:flex;gap:1.4rem}
-nav.links a{text-decoration:none;font-weight:500;color:var(--muted)}
-nav.links a:hover{color:var(--ink)}
-.cartbtn{position:relative;background:var(--surface2);border:0;border-radius:999px;padding:.55rem 1rem;font-weight:600;display:flex;gap:.5rem;align-items:center}
-.cartbtn b{background:var(--brand);color:var(--brand-ink);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.78rem;padding:0 6px}
-.themebtn{border:0;background:transparent;font-size:1.15rem;padding:.3rem .5rem;border-radius:8px}
-@media(max-width:820px){nav.links{display:none}.hide-s{display:none}}
-/* hero */
-.hero{background:var(--deep);color:var(--deep-ink);position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;padding-block:4rem}
-.hero h1{font-size:clamp(2.2rem,5vw,3.9rem)}
-.hero p.lead{margin-top:1.1rem;font-size:1.1rem;max-width:52ch;color:color-mix(in srgb,var(--deep-ink) 82%,transparent)}
-.hero .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.7rem}
-.hero .btn-line{border-color:rgba(255,255,255,.35);color:var(--deep-ink)}
-.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;min-width:0}
-.mosaic figure{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:1;background:var(--surface2);position:relative}
-.mosaic figure:nth-child(2){transform:translateY(1.6rem)}
-.mosaic img,.mosaic svg{width:100%;height:100%;object-fit:cover;display:block}
-.mosaic figcaption{position:absolute;left:.6rem;bottom:.6rem;background:rgba(14,58,44,.85);color:#fff;font-size:.78rem;padding:.25rem .6rem;border-radius:999px}
-@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-block:2.5rem}.mosaic figure:nth-child(2){transform:none}}
-/* trust */
-.trust{background:var(--surface);border-bottom:1px solid var(--line)}
-.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding-block:1.3rem}
-.trust div{display:flex;gap:.7rem;align-items:flex-start;min-width:0}
-.trust svg{flex:none;color:var(--brand);margin-top:2px}
-.trust strong{display:block;font-size:.95rem}
-.trust span{font-size:.85rem;color:var(--muted)}
-@media(max-width:900px){.trust .wrap{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){.trust .wrap{grid-template-columns:1fr}}
-section{padding-block:4rem}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem}
-.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem)}
-.sec-head p{color:var(--muted);max-width:46ch}
-/* shop */
-.tools{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:1.2rem}
-.search{flex:1 1 260px;position:relative;min-width:0}
-.search input{width:100%;padding:.8rem 1rem .8rem 2.6rem;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
-.search svg{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--muted)}
-select{padding:.8rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
-.chips{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.4rem;margin-bottom:1.4rem;scrollbar-width:thin}
-.chip{flex:none;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:.5rem 1rem;font-weight:500}
-.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.3rem}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:box-shadow .2s,transform .2s}
-.card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
-.card .img{aspect-ratio:1;background:var(--surface2);position:relative;border:0;padding:0;display:block;width:100%;cursor:pointer}
-.card .img img,.card .img svg{width:100%;height:100%;display:block;object-fit:cover}
-.card .img.contain img{object-fit:contain}
-.tag{position:absolute;top:.7rem;left:.7rem;background:var(--surface);color:var(--ink);font-size:.75rem;font-weight:600;padding:.25rem .65rem;border-radius:999px}
-.vid{position:absolute;right:.7rem;bottom:.7rem;background:rgba(14,58,44,.88);color:#fff;font-size:.75rem;padding:.25rem .6rem;border-radius:999px;display:flex;gap:.3rem;align-items:center}
-.card .body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
-.card h3{font-size:1.2rem}
-.card .sub{color:var(--muted);font-size:.92rem;flex:1}
-.card .price{font-size:.85rem;color:var(--gold);font-weight:600}
-.card .row{display:flex;gap:.5rem;margin-top:.4rem}
-.card .row .btn{flex:1;padding-inline:.6rem}
-.empty{padding:3rem 1rem;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:18px}
-/* videos */
-.videos{background:var(--deep);color:var(--deep-ink)}
-.videos .sec-head p{color:color-mix(in srgb,var(--deep-ink) 75%,transparent)}
-.vrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,300px);gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem}
-.vcard{scroll-snap-align:start;background:none;border:0;padding:0;text-align:left;min-width:0}
-.vcard .thumb{aspect-ratio:16/10;border-radius:16px;overflow:hidden;position:relative;display:block}
-.vcard .thumb svg{width:100%;height:100%;display:block}
-.play{position:absolute;inset:0;display:grid;place-items:center}
-.play span{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92);color:#0E3A2C;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
-.dur{position:absolute;right:.6rem;bottom:.6rem;background:rgba(0,0,0,.7);color:#fff;font-size:.75rem;padding:.15rem .5rem;border-radius:6px}
-.wm{position:absolute;left:.6rem;top:.6rem;background:rgba(0,0,0,.55);color:#fff;font-weight:600;font-size:.78rem;padding:.2rem .55rem;border-radius:6px}
-.vcard strong{display:block;margin-top:.6rem}
-.vcard small{color:color-mix(in srgb,var(--deep-ink) 70%,transparent)}
-.vnav{display:flex;gap:.5rem}
-.vnav button{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:var(--deep-ink)}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;counter-reset:s;list-style:none;padding:0;margin:0}
-.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.4rem;min-width:0}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:700;margin-bottom:.8rem}
-.steps h3{font-size:1.15rem;margin-bottom:.35rem}
-.steps p{color:var(--muted);font-size:.95rem}
-@media(max-width:820px){.steps{grid-template-columns:1fr}}
-/* about + faq */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
-@media(max-width:820px){.two{grid-template-columns:1fr;gap:2rem}}
-.about p{color:var(--muted);margin-top:1rem;max-width:58ch}
-.brands{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
-.brands span{background:var(--surface2);border-radius:999px;padding:.35rem .8rem;font-size:.88rem;font-weight:500}
-details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;margin-bottom:.7rem}
-summary{font-weight:600;cursor:pointer}
-details p{margin-top:.6rem;color:var(--muted);font-size:.95rem}
-/* contact */
-.contact{background:var(--surface);border-block:1px solid var(--line)}
-.cbox{display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;align-items:center}
-@media(max-width:820px){.cbox{grid-template-columns:1fr}}
-.bignum{font-family:var(--f-display);font-size:clamp(1.8rem,5vw,2.8rem);font-weight:700;margin:.8rem 0;word-break:break-word}
-.cform{display:grid;gap:.7rem;background:var(--bg);padding:1.3rem;border-radius:18px;border:1px solid var(--line)}
-.cform label{font-size:.85rem;font-weight:600}
-.cform input,.cform textarea{width:100%;padding:.7rem .9rem;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
-.disc{font-size:.82rem;color:var(--muted);max-width:90ch}
-footer{background:var(--deep);color:var(--deep-ink);padding-block:2.5rem 6rem;font-size:.9rem}
-footer .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
-footer p{color:color-mix(in srgb,var(--deep-ink) 70%,transparent);max-width:70ch;margin-top:.6rem}
-/* floating wa */
-.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--wa);color:var(--wa-ink);border-radius:999px;padding:.85rem 1.2rem;font-weight:600;text-decoration:none;display:flex;gap:.5rem;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.28)}
-/* modal + drawer */
-.ov{position:fixed;inset:0;background:rgba(5,15,10,.62);z-index:80;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.modal{background:var(--surface);border-radius:22px;max-width:920px;width:100%;max-height:100%;overflow:auto;position:relative;display:grid;grid-template-columns:1fr 1fr}
-.modal .m-media{background:var(--surface2);min-height:320px;position:relative;min-width:0}
-.modal .m-media img,.modal .m-media svg,.modal .m-media video{width:100%;height:100%;object-fit:cover;display:block;max-height:560px}
-.modal .m-media.contain img{object-fit:contain}
-.modal .m-body{padding:1.8rem;display:flex;flex-direction:column;gap:.9rem;min-width:0}
-.modal h2{font-size:1.8rem}
-.modal ul{margin:0;padding-left:1.1rem;color:var(--muted)}
-.modal li{margin-bottom:.35rem}
-.xbtn{position:absolute;right:.7rem;top:.7rem;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.2);font-size:1.2rem}
-.note{font-size:.82rem;color:var(--muted)}
-.vmodal{max-width:900px;grid-template-columns:1fr;background:#000;color:#fff}
-.vwrap{position:relative;aspect-ratio:16/9;background:#000}
-.vwrap video{width:100%;height:100%;display:block}
-.vwrap .wm{font-size:.95rem;top:auto;bottom:3.4rem;left:.8rem;background:rgba(0,0,0,.6);pointer-events:none}
-.vwrap .wm2{position:absolute;right:.8rem;top:.8rem;background:rgba(0,0,0,.6);color:#fff;font-weight:600;padding:.2rem .6rem;border-radius:6px;pointer-events:none;font-size:.95rem}
-.vmiss{position:absolute;inset:0;display:none;flex-direction:column;gap:.8rem;align-items:center;justify-content:center;text-align:center;padding:1.5rem}
-.vmiss.on{display:flex}
-@media(max-width:760px){.modal{grid-template-columns:1fr}.modal .m-media{min-height:0;height:min(300px,42vh)}.modal .m-body{padding:1.2rem}.modal h2{font-size:1.5rem}}
-@media(max-width:560px){.topbar .wrap{justify-content:center}.topbar .wrap>span{display:none}.logo small{display:none}.logo span{line-height:1.1;font-size:1rem}header.nav .wrap{gap:.5rem}.hero .wrap{padding-block:2rem}.sec-head h2{font-size:1.6rem}section{padding-block:2.5rem}.cform{padding:1rem}}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--surface);z-index:90;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.3);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.drawer header{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid var(--line)}
-.drawer header h2{font-size:1.3rem}
-.dlist{flex:1;overflow:auto;padding:1rem 1.2rem;display:grid;gap:.8rem;align-content:start}
-.item{display:grid;grid-template-columns:56px 1fr auto;gap:.8rem;align-items:center}
-.item .th{width:56px;height:56px;border-radius:12px;overflow:hidden;background:var(--surface2)}
-.item .th img,.item .th svg{width:100%;height:100%;object-fit:cover;display:block}
-.qty{display:flex;align-items:center;gap:.3rem}
-.qty button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface)}
-.dfoot{padding:1rem 1.2rem;border-top:1px solid var(--line);display:grid;gap:.6rem}
-.dfoot input{width:100%;padding:.65rem .85rem;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--deep);color:var(--deep-ink);padding:.6rem 1.1rem;border-radius:999px;z-index:100;font-size:.9rem}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  --brand:#4CC795; --brand-ink:#08241A; --gold:#D8A94A; --gold-soft:#F0D79A; --wa:#25B866; --deep:#071510; --deep-ink:#E8F2EC;
+  --shadow:0 10px 30px rgba(0,0,0,.4); --shadow-lg:0 24px 60px rgba(0,0,0,.55)}
+:root[data-theme="light"]{
+  --bg:#F3F7F4; --surface:#FFFFFF; --surface2:#E7EFEA; --ink:#10281F; --muted:#51675D; --line:#D3E0D8;
+  --brand:#14513D; --brand-ink:#FFFFFF; --gold:#B98A2E; --gold-soft:#D8B25C; --wa:#1FA855; --deep:#0E3A2C; --deep-ink:#EAF4EE;
+  --shadow:0 10px 30px rgba(16,40,31,.10); --shadow-lg:0 24px 60px rgba(9,32,24,.22)}
 
-/* MODE MOBILE : conserver la composition PC, puis réduire l'ensemble à l'écran */
-@media (max-width: 820px) {
-  html, body { overflow-x: hidden; }
-  body {
-    width: 800px !important;
-    max-width: none !important;
-    transform-origin: top left;
-  }
-  .wrap {
-    max-width: 1180px;
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-  header.nav .wrap {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 10px;
-    padding-block: 10px;
-  }
-  .logo { flex: 0 0 170px; font-size: 1.05rem; }
-  .logo img.lg { width: 40px; height: 40px; }
-  .logo small { display: block; }
-  nav.links {
-    display: flex !important;
-    flex: 1 1 auto;
-    justify-content: center;
-    gap: 12px;
-    white-space: nowrap;
-    font-size: .83rem;
-  }
-  .themebtn { flex: 0 0 auto; }
-  .cartbtn { flex: 0 0 auto; padding: .5rem .75rem; }
-  .hero .wrap {
-    display: grid;
-    grid-template-columns: 1.1fr .9fr;
-    gap: 22px;
-    padding-block: 38px;
-  }
-  .hero h1 { font-size: clamp(2rem, 5vw, 3rem); }
-  .hero p.lead { font-size: 1rem; }
-  .hero .cta { flex-direction: row; }
-  .mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .mosaic figure:nth-child(2) { transform: translateY(1rem); }
-  .trust .wrap { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
-  .trust div { display: flex; gap: 7px; }
-  .trust strong { font-size: .88rem; }
-  .trust span { font-size: .78rem; }
-  #catalogue .tools { display: flex; flex-wrap: nowrap; }
-  #catalogue .search { flex: 1 1 auto; min-width: 0; }
-  #catalogue .tools select { flex: 0 0 170px; }
-  .chips { overflow-x: auto; flex-wrap: nowrap; }
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
-  .card .body { padding: 12px; }
-  .card h3 { font-size: 1.08rem; }
-  .card .sub { font-size: .86rem; }
-  .card .row { flex-direction: row; }
-  .card .row .btn { min-width: 0; font-size: .82rem; }
-  .steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .two, .cbox { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-  .topbar .wrap { justify-content: space-between; }
-  .topbar .wrap > span { display: inline; }
-  .fab { right: 16px; bottom: 16px; }
+*,*::before,*::after{box-sizing:border-box}
+html{
+  scroll-behavior:smooth;
+  /* empêche le navigateur de grossir le texte tout seul (source du « le site s'agrandit ») */
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body{
+  margin:0; max-width:100%; overflow-x:clip;
+  background:var(--bg); color:var(--ink);
+  font:16px/1.6 var(--f-body);
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  padding-left:max(0px,env(safe-area-inset-left,0px));
+  padding-right:max(0px,env(safe-area-inset-right,0px));
+  padding-top:env(safe-area-inset-top,0px);
+}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.015em;font-weight:700}
+p{margin:0}
+a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+input,select,textarea{font:inherit}
+ul{margin:0;padding:0;list-style:none}
+img,svg,video{max-width:100%}
+img{height:auto;border-style:none;-webkit-user-drag:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+::selection{background:var(--gold-soft);color:#10281F}
+body{-webkit-tap-highlight-color:rgba(20,81,61,.12)}
+
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.section{padding-block:clamp(2.6rem,6vw,4.4rem)}
+section[id]{scroll-margin-top:96px}
+.eyebrow{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.7}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.sec-head h2{font-size:clamp(1.65rem,4.4vw,2.5rem)}
+.sec-head p{color:var(--muted);max-width:46ch;margin-top:.35rem}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:var(--brand-ink);padding:.7rem 1rem;border-radius:0 0 12px 0;z-index:200}
+.skip:focus{left:0}
+
+/* --- boutons --- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:999px;padding:.85rem 1.35rem;font-weight:600;font-size:.95rem;
+  text-decoration:none;transition:transform .16s ease,box-shadow .16s ease,background .16s ease;min-height:44px;line-height:1.15;text-align:center}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn-wa{background:var(--wa);color:var(--wa-ink);box-shadow:0 8px 22px rgba(31,168,85,.28)}
+.btn-main{background:var(--brand);color:var(--brand-ink);box-shadow:0 8px 22px rgba(20,81,61,.28);box-shadow:0 8px 22px color-mix(in srgb,var(--brand) 28%,transparent)}
+.btn-line{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--brand)}
+.btn-gold{background:linear-gradient(135deg,#F3DC9B,var(--gold) 55%,#9A6F1F);color:#241A05;box-shadow:0 10px 26px rgba(185,138,46,.34);border:0}
+.btn-sm{padding:.6rem .95rem;font-size:.86rem;min-height:40px}
+.btn svg{flex:none}
+
+/* --- bandeau haut --- */
+.topbar{background:var(--deep);color:var(--deep-ink);font-size:.83rem}
+.topbar .wrap{display:flex;gap:1rem;justify-content:space-between;align-items:center;padding-block:.5rem;flex-wrap:wrap}
+.topbar a{text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:.4rem;color:var(--gold-soft)}
+.topbar a:hover{text-decoration:underline}
+@media(max-width:600px){.topbar .wrap{justify-content:center}.topbar .wrap>span{display:none}}
+
+/* --- entête --- */
+header.nav{position:sticky;top:0;z-index:50;background:var(--surface);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;gap:.7rem;padding-block:.65rem;min-width:0}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:var(--f-display);font-weight:700;font-size:1.12rem;min-width:0}
+.logo img.lg{width:42px;height:42px;border-radius:12px;background:#fff;object-fit:contain;padding:3px;flex:none;border:1px solid var(--line)}
+.logo .txt{min-width:0;line-height:1.15;overflow:hidden}
+.logo .nm{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo .nm-s{display:none;white-space:nowrap}
+.logo small{display:block;font-family:var(--f-body);font-weight:600;font-size:.63rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.nav-spacer{flex:1 1 auto;min-width:0}
+nav.links{display:flex;gap:1.35rem}
+nav.links a{text-decoration:none;font-weight:500;color:var(--muted);font-size:.95rem;padding:.35rem 0;position:relative;white-space:nowrap}
+nav.links a:hover{color:var(--ink)}
+nav.links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--gold);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .2s}
+nav.links a:hover::after{transform:scaleX(1)}
+nav.links a.nw{color:var(--gold);font-weight:700}
+.cartbtn{position:relative;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:.55rem .9rem;font-weight:600;display:flex;gap:.45rem;align-items:center;min-height:44px}
+.cartbtn b{background:var(--brand);color:var(--brand-ink);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.78rem;padding:0 6px}
+.themebtn{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface2);border-radius:50%;font-size:1.1rem;flex:none}
+.menubtn{display:none;width:44px;height:44px;border:1px solid var(--line);background:var(--surface2);border-radius:50%;place-items:center;flex:none}
+@media(max-width:400px){
+  .logo .nm-f{display:none}
+  .logo .nm-s{display:block}
+  .logo small{display:none}
+  .logo{font-size:1rem;gap:.45rem}
+  .logo img.lg{width:36px;height:36px}
+}
+@media(max-width:900px){
+  nav.links{display:none}
+  .menubtn{display:grid}
+  .cartbtn span.lbl{display:none}
+  .cartbtn{padding:.55rem .7rem}
+}
+.mnav{display:none;border-top:1px solid var(--line);background:var(--surface)}
+.mnav.on{display:block}
+.mnav .wrap{display:grid;gap:.15rem;padding-block:.6rem}
+.mnav a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;padding:.72rem .2rem;font-weight:600;border-bottom:1px solid var(--line)}
+.mnav a:last-child{border-bottom:0}
+.mnav a i{font-style:normal;color:var(--gold)}
+
+/* --- hero --- */
+.hero{background:var(--deep);color:var(--deep-ink);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-220px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(232,196,112,.20),transparent 62%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(1.4rem,4vw,2.8rem);align-items:center;padding-block:clamp(2.2rem,5vw,4rem);position:relative}
+.hero h1{font-size:clamp(1.85rem,5.6vw,3.7rem)}
+.hero h1 em{font-family:var(--f-book);font-style:italic;font-weight:500;color:var(--gold-soft)}
+.hero p.lead{margin-top:1rem;font-size:clamp(.98rem,2.4vw,1.1rem);max-width:54ch;color:#BFD6CA;color:color-mix(in srgb,var(--deep-ink) 80%,transparent)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.hero .btn-line{border-color:rgba(255,255,255,.34);color:var(--deep-ink);background:rgba(255,255,255,.04)}
+.hero .btn-line:hover{border-color:var(--gold-soft);color:#fff}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.4rem}
+.hero-tags span{font-size:.78rem;font-weight:600;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:.32rem .7rem;color:color-mix(in srgb,var(--deep-ink) 85%,transparent)}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;min-width:0}
+.mosaic figure{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:1;background:linear-gradient(150deg,#173F31,#0B241B);position:relative;border:1px solid rgba(255,255,255,.10);box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.mosaic figure:nth-child(2){transform:translateY(1.4rem)}
+.mosaic figure:nth-child(3){transform:translateY(-.7rem)}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block}
+.mosaic img.contain{object-fit:contain;padding:8%}
+.mosaic figcaption{position:absolute;left:.55rem;bottom:.55rem;right:.55rem;background:rgba(6,22,17,.78);backdrop-filter:blur(4px);color:#fff;font-size:.74rem;font-weight:600;padding:.3rem .6rem;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .mosaic{max-width:460px}
+  .mosaic figure:nth-child(2),.mosaic figure:nth-child(3){transform:none}
 }
 
+/* --- bandeau confiance --- */
+.trust{background:var(--surface);border-bottom:1px solid var(--line)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;padding-block:1.2rem}
+.trust li{display:flex;gap:.7rem;align-items:flex-start;min-width:0}
+.trust svg{flex:none;color:var(--brand);margin-top:1px}
+.trust strong{display:block;font-size:.94rem}
+.trust span{font-size:.84rem;color:var(--muted);display:block}
+@media(max-width:860px){.trust .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.trust .wrap{grid-template-columns:1fr}}
+
+/* ============================================================
+   LE LIVRE — mise en avant éditoriale
+   ============================================================ */
+.book{position:relative;background:#07231A;color:#F2EAD8;overflow:hidden;isolation:isolate}
+.book-bg{position:absolute;inset:0;z-index:-1;background-color:#062019;background-size:cover;background-position:right center}
+/* un seul fond chargé par appareil (économie de données) */
+@media(min-width:901px){.book-bg{background-image:url("./bg-livres.jpg")}}
+.book-bg::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(100deg,rgba(5,24,18,.97) 0%,rgba(6,28,21,.90) 42%,rgba(6,28,21,.62) 70%,rgba(6,28,21,.46) 100%)}
+@media(max-width:900px){
+  .book-bg{background-image:url("./bg-livres-portrait.jpg");background-position:center top}
+  .book-bg::after{background:linear-gradient(180deg,rgba(5,24,18,.70) 0%,rgba(6,28,21,.88) 42%,rgba(5,24,18,.97) 100%)}
+}
+.book .wrap{padding-block:clamp(2.4rem,6vw,4.6rem)}
+.book-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(1.6rem,4vw,3.4rem);align-items:center}
+.book .eyebrow{color:var(--gold-soft)}
+.ribbon{display:inline-flex;align-items:center;gap:.4rem;background:rgba(232,196,112,.14);border:1px solid rgba(232,196,112,.45);color:#F6E7C2;border-radius:999px;padding:.3rem .75rem;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.book-title{font-family:var(--f-book);font-weight:700;font-size:clamp(1.9rem,5.4vw,3.25rem);line-height:1.04;margin-top:.85rem;color:#FBF6EA;letter-spacing:-.01em}
+.book-title em{font-style:italic;font-weight:500;color:var(--gold-soft)}
+.rule{width:74px;height:2px;background:linear-gradient(90deg,var(--gold-soft),rgba(232,196,112,0));margin:1.05rem 0}
+.book-sub{font-family:var(--f-book);font-style:italic;font-size:clamp(1rem,2.6vw,1.2rem);color:#EADFC6;max-width:46ch}
+.book-author{margin-top:.9rem;font-size:.86rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-soft)}
+.book-lead{margin-top:1.1rem;color:rgba(242,234,216,.86);max-width:56ch;font-size:1rem}
+.book-lead b{color:#fff}
+.book-list{display:grid;gap:.55rem;margin-top:1.25rem}
+.book-list li{display:flex;gap:.6rem;align-items:flex-start;font-size:.95rem;color:rgba(242,234,216,.9);min-width:0}
+.book-list svg{flex:none;color:var(--gold-soft);margin-top:.2rem}
+.book-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.book-cta .btn-line{border-color:rgba(255,255,255,.32);color:#F2EAD8;background:rgba(255,255,255,.05)}
+.book-cta .btn-line:hover{border-color:var(--gold-soft);color:#fff}
+.book-meta{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid rgba(232,196,112,.22)}
+.book-meta div{min-width:0}
+.book-meta dt{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,234,216,.6);font-weight:700}
+.book-meta dd{margin:.15rem 0 0;font-weight:600;font-size:.95rem;color:#FBF6EA}
+.book-note{margin-top:1rem;font-size:.82rem;color:rgba(242,234,216,.6);max-width:54ch}
+
+/* visuel 3D du livre */
+.book-visual{display:grid;place-items:center;min-width:0;perspective:1400px}
+.book3d{position:relative;width:min(330px,72vw);aspect-ratio:785/1080;transform-style:preserve-3d}
+.book3d .bk{position:absolute;inset:0;border-radius:3px 12px 12px 3px;overflow:hidden;cursor:zoom-in;
+  transform:rotateY(-15deg) rotateX(2deg);
+  transition:transform .55s cubic-bezier(.2,.75,.25,1),filter .45s;
+  box-shadow:-14px 22px 44px rgba(0,0,0,.55),0 2px 0 rgba(255,255,255,.07) inset;
+  filter:saturate(1.02) contrast(1.02);background:#0C261F}
+.book3d .bk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.book3d .bk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:11%;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.16) 38%,rgba(255,255,255,.10) 55%,rgba(0,0,0,0) 100%)}
+.book3d .bk::after{content:"";position:absolute;top:-30%;left:-60%;width:55%;height:170%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.24),transparent);transform:rotate(16deg);opacity:0;transition:opacity .3s}
+.book3d:hover .bk{transform:rotateY(-6deg) translateY(-10px) scale(1.015)}
+.book3d:hover .bk::after{opacity:1;animation:sheen 1.1s ease}
+@keyframes sheen{from{left:-60%}to{left:120%}}
+.book3d .shadow{position:absolute;left:6%;right:2%;bottom:-6%;height:9%;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(16px);transform:rotateY(-15deg)}
+.bk-badge{position:absolute;right:-8px;top:-14px;z-index:3;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(circle at 32% 28%,#FBEEC9,#D8A94A 55%,#8E6519);color:#2A1D04;box-shadow:0 14px 30px rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.55)}
+.bk-badge b{font-family:var(--f-book);font-size:1.7rem;line-height:.9;display:block}
+.bk-badge span{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:2px}
+.bk-hint{margin-top:1.15rem;font-size:.8rem;color:rgba(242,234,216,.7);display:flex;align-items:center;gap:.4rem}
+@media(max-width:900px){
+  .book-grid{grid-template-columns:1fr}
+  .book-visual{order:-1;margin-bottom:.6rem}
+  .book3d{width:min(240px,60vw)}
+  .bk-badge{width:82px;height:82px;right:-4px;top:-10px}
+  .bk-badge b{font-size:1.35rem}
+}
+
+/* --- catalogue --- */
+.tools{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.1rem}
+.search{flex:1 1 240px;position:relative;min-width:0}
+.search input{width:100%;padding:.85rem 1rem .85rem 2.6rem;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+.search input::placeholder{color:var(--muted)}
+.search svg{position:absolute;left:.95rem;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+select{padding:.85rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+.chips{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.5rem;margin-bottom:1.3rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:.5rem 1rem;font-weight:500;font-size:.9rem;white-space:nowrap;min-height:40px}
+.chip small{opacity:.6;font-weight:600;margin-left:.25rem}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:clamp(.7rem,2vw,1.3rem)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0;
+  transition:box-shadow .22s ease,transform .22s ease,border-color .22s ease}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-3px);border-color:var(--brand)}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-3px);border-color:color-mix(in srgb,var(--brand) 35%,var(--line))}
+.card.is-book{border-color:var(--gold);background:linear-gradient(180deg,var(--surface2),var(--surface))}
+.card.is-book{border-color:color-mix(in srgb,var(--gold) 45%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 8%,var(--surface)),var(--surface))}
+.card .img{aspect-ratio:1;position:relative;display:block;width:100%;cursor:zoom-in;overflow:hidden;background:var(--surface2);padding:0;border:0}
+.card .img img,.card .img svg,.card .img video{width:100%;height:100%;display:block;object-fit:cover}
+.card .img.contain img{object-fit:contain;padding:7%}
+.card .img .zoom{position:absolute;right:.5rem;top:.5rem;width:32px;height:32px;border-radius:50%;background:rgba(6,22,17,.62);color:#fff;display:grid;place-items:center;backdrop-filter:blur(3px);opacity:0;transform:scale(.9);transition:opacity .2s,transform .2s}
+.card .img:hover .zoom,.card .img:focus-visible .zoom{opacity:1;transform:scale(1)}
+@media(hover:none){.card .img .zoom{opacity:1;transform:none}}
+.tag{position:absolute;left:.55rem;top:.55rem;background:var(--surface);color:var(--ink);font-size:.7rem;font-weight:700;padding:.28rem .6rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.tag.gold{background:linear-gradient(135deg,#F6E3AE,#D8A94A);color:#2A1D04;border:0}
+.vid{position:absolute;right:.55rem;bottom:.55rem;background:rgba(6,22,17,.85);color:#fff;font-size:.7rem;font-weight:600;padding:.28rem .55rem;border-radius:999px;display:flex;gap:.28rem;align-items:center}
+.card .body{padding:clamp(.7rem,2vw,1.1rem);display:flex;flex-direction:column;gap:.4rem;flex:1}
+.card h3{font-size:clamp(.98rem,2.6vw,1.18rem)}
+.card .sub{color:var(--muted);font-size:.85rem;flex:1;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .price{font-size:.8rem;color:var(--gold);font-weight:700}
+.card .row{display:flex;gap:.4rem;margin-top:.35rem}
+.card .row .btn{flex:1 1 0;min-width:0;padding-inline:.45rem}
+@media(max-width:400px){.card .row .btn{font-size:.78rem;padding:.55rem .3rem;gap:.25rem}}
+.empty{padding:2.5rem 1rem;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:var(--r);grid-column:1/-1}
+.note{font-size:.82rem;color:var(--muted)}
+
+/* --- vidéos --- */
+.videos{background:var(--deep);color:var(--deep-ink)}
+.videos .sec-head p{color:#B4CCBF;color:color-mix(in srgb,var(--deep-ink) 75%,transparent)}
+.vrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min(100%,230px),270px);gap:.9rem;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:1rem;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.vcard{scroll-snap-align:start;text-align:left;min-width:0;display:block;color:inherit}
+.vcard .thumb{aspect-ratio:16/10;border-radius:16px;overflow:hidden;position:relative;display:block;background:linear-gradient(150deg,#173F31,#0B241B);cursor:zoom-in;border:1px solid rgba(255,255,255,.10)}
+.vcard .thumb img,.vcard .thumb svg{width:100%;height:100%;display:block;object-fit:cover}
+.vcard .thumb img.contain{object-fit:contain;padding:6%}
+.play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.play span{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);color:#0E3A2C;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .2s}
+.vcard:hover .play span{transform:scale(1.08)}
+.dur{position:absolute;right:.55rem;bottom:.55rem;background:rgba(0,0,0,.72);color:#fff;font-size:.72rem;font-weight:600;padding:.18rem .5rem;border-radius:6px}
+.wm{position:absolute;left:.55rem;top:.55rem;background:rgba(0,0,0,.55);color:#fff;font-weight:600;font-size:.72rem;padding:.2rem .5rem;border-radius:6px}
+.vcard strong{display:block;margin-top:.55rem;font-size:1rem}
+.vcard small{color:#A9C2B6;color:color-mix(in srgb,var(--deep-ink) 70%,transparent);font-size:.85rem}
+.vnav{display:flex;gap:.5rem}
+.vnav button{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);color:var(--deep-ink);font-size:1.2rem;line-height:1}
+.vnav button:hover{background:rgba(255,255,255,.08)}
+@media(max-width:600px){.vnav{display:none}}
+
+/* --- étapes --- */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.35rem;min-width:0;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:700;margin-bottom:.8rem;font-family:var(--f-display)}
+.steps h3{font-size:1.12rem;margin-bottom:.3rem}
+.steps p{color:var(--muted);font-size:.94rem}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* --- à propos + FAQ --- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,3rem)}
+@media(max-width:860px){.two{grid-template-columns:1fr;gap:2rem}}
+.about p{color:var(--muted);margin-top:.9rem;max-width:58ch}
+.brands{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+.brands span{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.85rem;font-weight:600}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem;margin-bottom:.7rem}
+details[open]{box-shadow:var(--shadow)}
+summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:24px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--f-display);font-size:1.3rem;color:var(--brand);line-height:1;flex:none}
+details[open] summary::after{content:"–"}
+details p{margin-top:.6rem;color:var(--muted);font-size:.95rem}
+
+/* --- contact --- */
+.contact{background:var(--surface);border-block:1px solid var(--line)}
+.cbox{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(1.4rem,4vw,2.5rem);align-items:center}
+@media(max-width:860px){.cbox{grid-template-columns:1fr}}
+.bignum{font-family:var(--f-display);font-size:clamp(1.6rem,5.4vw,2.7rem);font-weight:700;margin:.7rem 0;word-break:break-word;letter-spacing:-.02em}
+.cform{display:grid;gap:.7rem;background:var(--bg);padding:1.3rem;border-radius:var(--r);border:1px solid var(--line)}
+.cform label{font-size:.85rem;font-weight:600;display:block;margin-bottom:.3rem}
+.cform input,.cform textarea{width:100%;padding:.75rem .9rem;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+.disc{font-size:.82rem;color:var(--muted);max-width:95ch}
+
+/* --- pied de page --- */
+footer{background:var(--deep);color:var(--deep-ink);padding-block:2.5rem 6.5rem;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+footer p{color:#A9C2B6;color:color-mix(in srgb,var(--deep-ink) 70%,transparent);max-width:60ch;margin-top:.6rem}
+footer a{text-decoration:none;font-weight:600;color:var(--gold-soft)}
+footer nav{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.85rem}
+footer nav a{color:#C6DACE;color:color-mix(in srgb,var(--deep-ink) 80%,transparent)}
+footer nav a:hover{color:var(--gold-soft)}
+
+/* --- bouton flottant --- */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--wa);color:var(--wa-ink);border-radius:999px;padding:.9rem 1.25rem;font-weight:700;text-decoration:none;display:flex;gap:.5rem;align-items:center;box-shadow:0 10px 28px rgba(0,0,0,.32)}
+.fab:hover{transform:translateY(-2px)}
+@media(max-width:600px){.fab span.lbl{display:none}.fab{padding:.95rem}}
+
+/* --- fenêtre produit --- */
+.ov{position:fixed;inset:0;background:rgba(5,15,10,.66);backdrop-filter:blur(3px);z-index:80;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.modal{background:var(--surface);border-radius:var(--r-lg);width:min(960px,100%);max-height:100%;overflow:auto;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);box-shadow:var(--shadow-lg);animation:pop .24s ease}
+.modal .m-media{background:var(--surface2);position:relative;min-width:0;min-height:300px;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+.modal .m-media img,.modal .m-media svg{width:100%;height:100%;object-fit:cover;display:block}
+.modal .m-media.contain img{object-fit:contain;padding:6%}
+.modal .m-media .zoom{position:absolute;right:.7rem;bottom:.7rem;background:rgba(6,22,17,.72);color:#fff;border-radius:999px;padding:.4rem .75rem;font-size:.78rem;font-weight:700;display:flex;gap:.35rem;align-items:center;pointer-events:none}
+.modal .m-body{padding:clamp(1.1rem,3vw,1.9rem);display:flex;flex-direction:column;gap:.8rem;min-width:0}
+.modal h2{font-size:clamp(1.4rem,4vw,1.9rem)}
+.modal ul.bul{padding-left:1.1rem;color:var(--muted);list-style:disc}
+.modal ul.bul li{margin-bottom:.35rem}
+.xbtn{position:absolute;right:.6rem;top:.6rem;z-index:3;width:40px;height:40px;border-radius:50%;background:var(--surface);color:var(--ink);box-shadow:0 2px 12px rgba(0,0,0,.25);font-size:1.3rem;line-height:1;display:grid;place-items:center}
+.xbtn:hover{background:var(--surface2)}
+.vmodal{width:min(900px,100%);grid-template-columns:1fr;background:#000;color:#fff}
+.vwrap{position:relative;aspect-ratio:16/9;background:#000}
+.vwrap video{width:100%;height:100%;display:block}
+.vwrap .wm{font-size:.9rem;top:auto;bottom:3.4rem;left:.7rem;background:rgba(0,0,0,.6);pointer-events:none}
+.vwrap .wm2{position:absolute;right:.7rem;top:.7rem;background:rgba(0,0,0,.6);color:#fff;font-weight:600;padding:.2rem .6rem;border-radius:6px;pointer-events:none;font-size:.9rem;z-index:2}
+.vmiss{position:absolute;inset:0;display:none;flex-direction:column;gap:.8rem;align-items:center;justify-content:center;text-align:center;padding:1.5rem}
+.vmiss.on{display:flex}
+@media(max-width:760px){
+  .modal{grid-template-columns:1;border-radius:20px}
+  .modal .m-media{min-height:0;height:min(340px,46vh)}
+  .modal h2{font-size:1.35rem}
+}
+
+/* ============================================================
+   VISIONNEUSE D'IMAGE PLEIN ÉCRAN (netteté maximale)
+   L'image n'est jamais étirée au-delà de sa taille réelle.
+   ============================================================ */
+.lb{position:fixed;inset:0;z-index:120;background:#05100C;display:flex;flex-direction:column;animation:fade .18s ease;touch-action:none;overflow:hidden}
+.lb-bg{position:absolute;inset:-6%;background-size:cover;background-position:center;filter:blur(30px) saturate(1.15) brightness(.5);opacity:.55;transform:scale(1.08)}
+.lb-top{position:relative;z-index:3;display:flex;align-items:center;gap:.6rem;padding:.7rem max(.7rem,env(safe-area-inset-left,0px));color:#EAF4EE}
+.lb-cap{flex:1 1 auto;min-width:0}
+.lb-cap strong{display:block;font-size:.95rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-cap small{display:block;font-size:.76rem;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-ico{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;font-size:1.25rem;flex:none}
+.lb-ico:hover{background:rgba(255,255,255,.22)}
+.lb-stage{position:relative;z-index:2;flex:1 1 auto;min-height:0;display:grid;place-items:center;overflow:hidden;padding:.4rem max(.4rem,env(safe-area-inset-left,0px)) max(.4rem,env(safe-area-inset-bottom,0px)) max(.4rem,env(safe-area-inset-right,0px))}
+.lb-fig{margin:0;transform-origin:center center;will-change:transform;cursor:zoom-in;max-width:100%;max-height:100%;display:grid;place-items:center}
+.lb-fig img{display:block;max-width:min(100%,var(--nat-w,100%));max-height:100%;width:auto;height:auto;object-fit:contain;
+  border-radius:6px;box-shadow:0 24px 70px rgba(0,0,0,.6);background:#0C261F}
+.lb-fig.zoomed{cursor:grab}
+.lb-fig.zoomed.drag{cursor:grabbing}
+.lb-bot{position:relative;z-index:3;display:flex;justify-content:center;gap:.45rem;padding:.5rem max(.7rem,env(safe-area-inset-left,0px)) calc(.7rem + env(safe-area-inset-bottom,0px)) max(.7rem,env(safe-area-inset-right,0px))}
+.lb-bot .lb-ico{width:44px;height:44px;font-size:.95rem;font-weight:700}
+.lb-hint{position:absolute;left:50%;bottom:calc(4.4rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;color:rgba(234,244,238,.7);font-size:.76rem;background:rgba(255,255,255,.10);padding:.3rem .7rem;border-radius:999px;white-space:nowrap;pointer-events:none;transition:opacity .5s}
+.lb-hint.gone{opacity:0}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;font-size:1.5rem}
+.lb-nav:hover{background:rgba(255,255,255,.24)}
+.lb-nav.prev{left:max(.5rem,env(safe-area-inset-left,0px))}
+.lb-nav.next{right:max(.5rem,env(safe-area-inset-right,0px))}
+.lb-nav[hidden]{display:none}
+
+/* --- tiroir sélection --- */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:var(--surface);z-index:90;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.3);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);animation:slidein .24s ease}
+@keyframes slidein{from{transform:translateX(24px);opacity:.6}to{transform:none;opacity:1}}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid var(--line)}
+.drawer header h2{font-size:1.25rem}
+.dlist{flex:1;overflow:auto;padding:1rem 1.2rem;display:grid;gap:.9rem;align-content:start}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:.8rem;align-items:center}
+.item .th{width:56px;height:56px;border-radius:12px;overflow:hidden;background:var(--surface2);display:block;cursor:zoom-in}
+.item .th img,.item .th svg{width:100%;height:100%;object-fit:cover;display:block}
+.item .th img.contain{object-fit:contain;padding:8%;background:var(--surface2)}
+.item strong{display:block;font-size:.93rem;line-height:1.25}
+.qty{display:flex;align-items:center;gap:.3rem}
+.qty button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);font-size:1rem;line-height:1}
+.qty b{min-width:22px;text-align:center}
+.dfoot{padding:1rem 1.2rem;border-top:1px solid var(--line);display:grid;gap:.6rem}
+.dfoot input{width:100%;padding:.7rem .85rem;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--deep);color:var(--deep-ink);padding:.65rem 1.1rem;border-radius:999px;z-index:130;font-size:.9rem;box-shadow:var(--shadow-lg);animation:pop .2s ease}
+
+/* --- apparition au défilement (activée par JS uniquement) --- */
+.js-anim [data-reveal]{opacity:0;transform:translateY(16px)}
+.js-anim [data-reveal].in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.25,1)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .js-anim [data-reveal]{opacity:1!important;transform:none!important}
+}
 </style>
+</head>
+<body>
+<a class="skip" href="#catalogue">Aller au catalogue</a>
 
 <div class="topbar"><div class="wrap">
   <span>Produits Bzzworld de bien-être, d'hygiène et de sommeil</span>
-  <a href="https://wa.me/22997148363" target="_blank" rel="noopener">WhatsApp : +229 97 14 83 63</a>
+  <a href="https://wa.me/22997148363?text=Bonjour%2C%20je%20souhaite%20des%20informations." target="_blank" rel="noopener">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Z"/></svg>
+    WhatsApp : +229 97 14 83 63
+  </a>
 </div></div>
 
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#top"><img class="lg" src="./logo.png" alt="Logo Academy 21"><span>Catalogue Bzzworld<small>PRÉSENTÉ PAR ACADEMY 21</small></span></a>
+  <a class="logo" href="#top" aria-label="Catalogue Bzzworld, accueil">
+    <img class="lg" src="./logo.png" alt="" width="42" height="42">
+    <span class="txt"><span class="nm nm-f">Catalogue Bzzworld</span><span class="nm nm-s">Bzzworld</span><small>Présenté par Academy 21</small></span>
+  </a>
+  <span class="nav-spacer"></span>
   <nav class="links" aria-label="Navigation principale">
-    <a href="#catalogue">Catalogue</a><a href="#videos">Vidéos</a><a href="#commander">Commander</a><a href="#faq">Questions</a><a href="#contact">Contact</a>
+    <a href="#catalogue">Catalogue</a>
+    <a href="#livre" class="nw">Le livre</a>
+    <a href="#videos">Vidéos</a>
+    <a href="#commander">Commander</a>
+    <a href="#faq">Questions</a>
+    <a href="#contact">Contact</a>
   </nav>
-  <button class="themebtn" id="themeBtn" aria-label="Changer le thème clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
-  <button class="cartbtn" id="cartBtn" aria-label="Ouvrir ma sélection">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-    <span class="hide-s">Ma sélection</span><b id="cartCount">0</b>
+  <button class="themebtn" id="themeBtn" aria-label="Changer le thème clair ou sombre">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
   </button>
-</div></header>
+  <button class="cartbtn" id="cartBtn" aria-label="Ouvrir ma sélection">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+    <span class="lbl">Ma sélection</span><b id="cartCount">0</b>
+  </button>
+  <button class="menubtn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</div>
+<div class="mnav" id="mnav"><div class="wrap">
+  <a href="#catalogue">Catalogue <i>→</i></a>
+  <a href="#livre">Le livre « La pharmacie est dans ton assiette » <i>→</i></a>
+  <a href="#videos">Vidéos de présentation <i>→</i></a>
+  <a href="#commander">Comment commander <i>→</i></a>
+  <a href="#faq">Questions fréquentes <i>→</i></a>
+  <a href="#contact">Contact &amp; WhatsApp <i>→</i></a>
+</div></div>
+</header>
 
 <main id="top">
 <section class="hero" style="padding:0">
   <div class="wrap">
     <div>
       <h1>Le catalogue Bzzworld : bien-être, soins et sommeil au quotidien</h1>
-      <p class="lead">Choisissez vos produits Bzzworld, regardez les vidéos de présentation et envoyez votre commande directement sur WhatsApp. Un conseiller vous répond avec les prix et la disponibilité.</p>
+      <p class="lead">Choisissez vos produits Bzzworld, découvrez le livre « La pharmacie est dans ton assiette », regardez les vidéos de présentation et envoyez votre commande directement sur WhatsApp. Un conseiller vous répond avec les prix et la disponibilité.</p>
       <div class="cta">
-        <a class="btn btn-wa" href="#catalogue">Voir le catalogue</a>
-        <a class="btn btn-line" href="https://wa.me/22997148363?text=Bonjour%2C%20je%20souhaite%20des%20informations." target="_blank" rel="noopener">Parler à un conseiller</a>
+        <a class="btn btn-gold" href="#livre">Découvrir le livre</a>
+        <a class="btn btn-line" href="#catalogue">Voir le catalogue</a>
+        <a class="btn btn-wa" href="https://wa.me/22997148363?text=Bonjour%2C%20je%20souhaite%20des%20informations." target="_blank" rel="noopener">Parler à un conseiller</a>
+      </div>
+      <div class="hero-tags">
+        <span>Commande en 1 message</span><span>Réponse sur WhatsApp</span><span>Livraison au Bénin et ailleurs</span><span>500 remèdes naturels</span>
       </div>
     </div>
-    <div class="mosaic" id="mosaic"></div>
+    <div class="mosaic" id="mosaic" aria-hidden="true"></div>
   </div>
 </section>
 
-<div class="trust"><div class="wrap">
-  <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.2-4.5A8 8 0 1 1 21 12Z"/></svg><p><strong>Commande par WhatsApp</strong><span>Un seul message, sans compte à créer.</span></p></div>
-  <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><p><strong>Marque Bzzworld</strong><span>Gammes présentées par le fabricant.</span></p></div>
-  <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg><p><strong>Vidéos de présentation</strong><span>Pour comprendre chaque produit.</span></p></div>
-  <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><p><strong>Conseils personnalisés</strong><span>Un échange pour choisir le bon produit.</span></p></div>
-</div></div>
+<div class="trust"><ul class="wrap">
+  <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.2-4.5A8 8 0 1 1 21 12Z"/></svg><p><strong>Commande par WhatsApp</strong><span>Un seul message, sans compte à créer.</span></p></li>
+  <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><p><strong>Marque Bzzworld</strong><span>Gammes présentées par le fabricant.</span></p></li>
+  <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg><p><strong>Vidéos de présentation</strong><span>Pour comprendre chaque produit.</span></p></li>
+  <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><p><strong>Conseils personnalisés</strong><span>Un échange pour choisir le bon produit.</span></p></li>
+</ul></div>
 
-<section id="catalogue"><div class="wrap">
-  <div class="sec-head"><h2>Catalogue produits</h2><p>Touchez un produit pour voir sa description complète, puis ajoutez-le à votre sélection.</p></div>
-  <div class="tools">
-    <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Rechercher un produit" aria-label="Rechercher un produit"></div>
+<!-- ==================== LE LIVRE ==================== -->
+<section class="book" id="livre" data-reveal>
+  <div class="book-bg" aria-hidden="true"></div>
+  <div class="wrap book-grid">
+    <div class="book-copy">
+      <span class="ribbon">★ Nouveauté · Livres &amp; guides</span>
+      <h2 class="book-title">La pharmacie est<br>dans <em>ton assiette</em></h2>
+      <div class="rule"></div>
+      <p class="book-sub">500 remèdes naturels prouvés pour se soigner, se protéger et vivre en pleine santé</p>
+      <p class="book-author">N'Djonisse Hermann Hounwanou Tovodounon</p>
+      <p class="book-lead"><b>Et si votre meilleure pharmacie se trouvait dans votre assiette ?</b> Dans ce livre, l'auteur vous invite à redécouvrir le pouvoir des aliments que nous consommons chaque jour. À travers les 500 remèdes naturels inspirés des fruits et légumes, découvrez comment mieux vous nourrir, préserver votre bien-être et adopter de meilleures habitudes de vie.</p>
+      <p class="book-lead">Parce que la santé commence aussi dans notre assiette, chaque repas est une occasion de prendre soin de soi. Faites de votre alimentation une véritable alliée santé.</p>
+      <ul class="book-list">
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span><b>500 remèdes naturels</b> présentés simplement, à portée de cuisine</span></li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Les vertus des <b>fruits, légumes et plantes</b> du quotidien</span></li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Des <b>habitudes de vie</b> faciles à adopter pour toute la famille</span></li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Un guide pratique à consulter <b>à chaque repas</b></span></li>
+      </ul>
+      <div class="book-cta">
+        <a class="btn btn-gold" id="bookOrder" href="https://wa.me/22997148363?text=Bonjour%20Academy%2021%2C%20je%20souhaite%20commander%20le%20livre%20%C2%AB%20La%20pharmacie%20est%20dans%20ton%20assiette%20%C2%BB%20de%20N%27Djonisse%20Hermann%20Hounwanou%20Tovodounon%20%28500%20rem%C3%A8des%20naturels%29.%20Merci%20de%20me%20confirmer%20le%20prix%20et%20les%20modalit%C3%A9s%20de%20livraison." target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Z"/></svg>
+          Commander sur WhatsApp
+        </a>
+        <button class="btn btn-line" data-add="livre-pharmacie-assiette">Ajouter à ma sélection</button>
+        <button class="btn btn-line" data-open="livre-pharmacie-assiette">Voir la fiche</button>
+      </div>
+      <dl class="book-meta">
+        <div><dt>Prix</dt><dd>Sur demande</dd></div>
+        <div><dt>Édition</dt><dd>Academy 21 — Bzzworld</dd></div>
+        <div><dt>Livraison</dt><dd>Ville à préciser</dd></div>
+      </dl>
+      <p class="book-note">Les remèdes décrits dans l'ouvrage accompagnent une hygiène de vie. Ils ne remplacent pas un avis, un diagnostic ni un traitement médical.</p>
+    </div>
+    <div class="book-visual">
+      <div class="book3d">
+        <span class="shadow" aria-hidden="true"></span>
+        <button class="bk" data-view="livre-pharmacie-assiette" aria-label="Agrandir la couverture du livre La pharmacie est dans ton assiette">
+          <img src="./livre-pharmacie-assiette.jpg" srcset="./livre-pharmacie-assiette.jpg 785w, ./livre-pharmacie-assiette-hd.jpg 1570w" sizes="(max-width:900px) 62vw, 330px" alt="Couverture du livre La pharmacie est dans ton assiette — 500 remèdes naturels prouvés — N'Djonisse Hermann Hounwanou Tovodounon" width="785" height="1080" decoding="async">
+        </button>
+        <span class="bk-badge" aria-hidden="true"><b>500</b><span>remèdes</span></span>
+      </div>
+      <p class="bk-hint">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>
+        Touchez la couverture pour l'agrandir
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CATALOGUE ==================== -->
+<section id="catalogue" class="section"><div class="wrap">
+  <div class="sec-head" data-reveal><div><span class="eyebrow">Sélection Academy 21</span><h2>Catalogue produits</h2><p>Touchez une image pour la voir en grand et en net, touchez le nom pour la fiche complète.</p></div></div>
+  <div class="tools" data-reveal>
+    <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Rechercher : oreiller, dentifrice, livre…" aria-label="Rechercher un produit"></div>
     <select id="sort" aria-label="Trier les produits"><option value="def">Sélection du moment</option><option value="az">Nom A à Z</option><option value="vid">Avec vidéo d'abord</option></select>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Catégories"></div>
@@ -299,121 +571,166 @@ footer p{color:color-mix(in srgb,var(--deep-ink) 70%,transparent);max-width:70ch
   <p class="note" id="count" style="margin-top:1rem"></p>
 </div></section>
 
-<section class="videos" id="videos"><div class="wrap">
-  <div class="sec-head"><div><h2>Les vidéos de présentation</h2></div>
+<!-- ==================== VIDÉOS ==================== -->
+<section class="videos section" id="videos"><div class="wrap">
+  <div class="sec-head" data-reveal><div><span class="eyebrow" style="color:var(--gold-soft)">Vidéos officielles</span><h2>Les vidéos de présentation</h2><p>Chaque produit est expliqué en vidéo. Touchez une vignette pour l'agrandir, puis lancez la lecture.</p></div>
     <div class="vnav"><button id="vprev" aria-label="Vidéos précédentes">‹</button><button id="vnext" aria-label="Vidéos suivantes">›</button></div></div>
   <div class="vrow" id="vrow"></div>
 </div></section>
 
-<section id="commander"><div class="wrap">
-  <div class="sec-head"><h2>Comment commander</h2><p>Trois étapes, tout se passe sur WhatsApp.</p></div>
-  <ol class="steps">
-    <li><h3>Choisissez</h3><p>Parcourez le catalogue et ajoutez vos produits à « Ma sélection ».</p></li>
+<!-- ==================== COMMANDER ==================== -->
+<section id="commander" class="section"><div class="wrap">
+  <div class="sec-head" data-reveal><div><span class="eyebrow">Commande</span><h2>Comment commander</h2><p>Trois étapes, tout se passe sur WhatsApp.</p></div></div>
+  <ol class="steps" data-reveal>
+    <li><h3>Choisissez</h3><p>Parcourez le catalogue, le livre, et ajoutez vos produits à « Ma sélection ».</p></li>
     <li><h3>Envoyez</h3><p>Un bouton prépare votre message avec la liste des produits. Il suffit de l'envoyer au +229 97 14 83 63.</p></li>
     <li><h3>Confirmez</h3><p>Nous vous répondons avec les prix, la disponibilité et les modalités de paiement et de livraison.</p></li>
   </ol>
 </div></section>
 
-<section style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap two">
-  <div class="about">
-    <h2 style="font-size:clamp(1.7rem,3.4vw,2.4rem)">À propos de ce catalogue</h2>
+<!-- ==================== À PROPOS + FAQ ==================== -->
+<section style="background:var(--surface);border-block:1px solid var(--line)" class="section"><div class="wrap two">
+  <div class="about" data-reveal>
+    <span class="eyebrow">À propos</span>
+    <h2 style="font-size:clamp(1.5rem,4vw,2.3rem);margin-top:.5rem">À propos de ce catalogue</h2>
     <p>Academy 21 présente et conseille une sélection de produits Bzzworld pour la nutrition, l'hygiène, le soin de la peau, l'hygiène intime, la vitalité et le sommeil.</p>
-    <p>Chaque fiche reprend les informations communiquées par le fabricant. Pour choisir le produit qui vous convient, écrivez-nous : nous prenons le temps de vous répondre.</p>
-    <div class="brands"><span>Alpha</span><span>ZenBru</span><span>Ezeno</span><span>Minossed</span><span>Angel Moon</span><span>iSMART S3</span></div>
+    <p>Nous accompagnons aussi la diffusion du livre « La pharmacie est dans ton assiette » de N'Djonisse Hermann Hounwanou Tovodounon, et ses 500 remèdes naturels inspirés des fruits et légumes.</p>
+    <p>Chaque fiche reprend les informations communiquées par le fabricant. Pour choisir ce qui vous convient, écrivez-nous : nous prenons le temps de vous répondre.</p>
+    <div class="brands"><span>Alpha</span><span>ZenBru</span><span>Ezeno</span><span>Minossed</span><span>Angel Moon</span><span>iSMART S3</span><span>Academy 21 Éditions</span></div>
   </div>
-  <div id="faq">
-    <h2 style="font-size:1.6rem;margin-bottom:1rem">Questions fréquentes</h2>
+  <div id="faq" data-reveal>
+    <span class="eyebrow">Aide</span>
+    <h2 style="font-size:1.35rem;margin:.5rem 0 1rem">Questions fréquentes</h2>
     <details><summary>Comment connaître les prix ?</summary><p>Les prix sont donnés sur WhatsApp au moment de votre demande, car ils peuvent varier selon la quantité et la disponibilité.</p></details>
+    <details><summary>Comment commander le livre ?</summary><p>Touchez « Commander sur WhatsApp » dans la rubrique du livre : votre message est déjà préparé, il ne reste qu'à l'envoyer au +229 97 14 83 63. Vous pouvez aussi l'ajouter à « Ma sélection » avec d'autres produits.</p></details>
     <details><summary>Puis-je commander plusieurs produits ?</summary><p>Oui. Ajoutez-les à Ma sélection avec les quantités voulues, puis envoyez la liste en un seul message.</p></details>
     <details><summary>Comment fonctionne la livraison ?</summary><p>Indiquez votre ville dans le message de commande. Nous vous confirmons ensuite les options de livraison et les délais.</p></details>
-    <details><summary>Ces produits remplacent-ils un traitement médical ?</summary><p>Non. Ce sont des produits de bien-être et d'hygiène. En cas de maladie, de grossesse ou de traitement en cours, demandez l'avis de votre médecin.</p></details>
+    <details><summary>Ces produits remplacent-ils un traitement médical ?</summary><p>Non. Ce sont des produits de bien-être et d'hygiène, et le livre est un guide d'hygiène de vie. En cas de maladie, de grossesse ou de traitement en cours, demandez l'avis de votre médecin.</p></details>
   </div>
 </div></section>
 
-<section class="contact" id="contact"><div class="wrap cbox">
-  <div>
-    <h2 style="font-size:clamp(1.7rem,3.4vw,2.4rem)">Parlons de vos besoins</h2>
+<!-- ==================== CONTACT ==================== -->
+<section class="contact section" id="contact"><div class="wrap cbox">
+  <div data-reveal>
+    <span class="eyebrow">Contact direct</span>
+    <h2 style="font-size:clamp(1.5rem,4vw,2.3rem);margin-top:.5rem">Parlons de vos besoins</h2>
     <p class="bignum" id="num">+229 97 14 83 63</p>
     <div style="display:flex;gap:.7rem;flex-wrap:wrap">
-      <a class="btn btn-wa" href="https://wa.me/22997148363" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+      <a class="btn btn-wa" href="https://wa.me/22997148363?text=Bonjour%20Academy%2021%2C%20je%20souhaite%20des%20informations%20sur%20vos%20produits%20Bzzworld." target="_blank" rel="noopener">Écrire sur WhatsApp</a>
       <button class="btn btn-line" id="copyNum">Copier le numéro</button>
     </div>
   </div>
-  <form class="cform" id="cform">
+  <form class="cform" id="cform" data-reveal>
     <div><label for="cn">Votre nom</label><input id="cn" autocomplete="name"></div>
     <div><label for="cm">Votre question</label><textarea id="cm" rows="3" placeholder="Ex : je cherche un produit pour mieux dormir"></textarea></div>
     <button class="btn btn-wa" type="submit">Envoyer sur WhatsApp</button>
+    <p class="note">Vous serez redirigé vers WhatsApp, avec votre message déjà écrit.</p>
   </form>
 </div></section>
 
-<section style="padding-block:2rem"><div class="wrap"><p class="disc">Information importante : les produits présentés sont des produits de bien-être et d'hygiène. Les descriptions reprennent les informations du fabricant et ne constituent pas un avis médical. Ils ne se substituent pas à un diagnostic ni à un traitement. Consultez un professionnel de santé en cas de doute, de grossesse ou de pathologie.</p></div></section>
+<section style="padding-block:1.8rem"><div class="wrap"><p class="disc">Information importante : les produits présentés sont des produits de bien-être et d'hygiène. Les descriptions reprennent les informations du fabricant et ne constituent pas un avis médical. Ils ne se substituent pas à un diagnostic ni à un traitement. Consultez un professionnel de santé en cas de doute, de grossesse ou de pathologie.</p></div></section>
 </main>
 
 <footer><div class="wrap">
-  <div><strong style="font-family:var(--f-display);font-size:1.2rem">Catalogue Bzzworld</strong><p>Présenté par Academy 21. Commandes et renseignements par WhatsApp.</p></div>
-  <div><a href="https://wa.me/22997148363" target="_blank" rel="noopener" style="font-weight:600;text-decoration:none">+229 97 14 83 63</a></div>
+  <div><strong style="font-family:var(--f-display);font-size:1.15rem">Catalogue Bzzworld</strong><p>Présenté par Academy 21. Commandes et renseignements par WhatsApp.</p>
+    <nav aria-label="Navigation de pied de page"><a href="#catalogue">Catalogue</a><a href="#livre">Le livre</a><a href="#videos">Vidéos</a><a href="#commander">Commander</a><a href="#contact">Contact</a></nav>
+  </div>
+  <div><a href="https://wa.me/22997148363?text=Bonjour%20Academy%2021%2C%20je%20souhaite%20commander." target="_blank" rel="noopener">+229 97 14 83 63</a><p>© <span id="yr">2026</span> Academy 21 — Catalogue Bzzworld.</p></div>
 </div></footer>
 
-<a class="fab" href="https://wa.me/22997148363?text=Bonjour%2C%20je%20souhaite%20des%20informations." target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14c-.2.6-1.300 1.200-1.800 1.200-.5.100-1 .2-3.200-.7-2.700-1.100-4.400-3.900-4.600-4.100-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.2.1.400 0 .5l-.4.600-.3.400c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.300.1.900-.1 1.500Z"/></svg>
-  <span class="hide-s">WhatsApp</span></a>
+<a class="fab" href="https://wa.me/22997148363?text=Bonjour%20Academy%2021%2C%20je%20souhaite%20des%20informations." target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.2-.7-2.7-1.1-4.4-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.3.1.9-.1 1.5Z"/></svg>
+  <span class="lbl">WhatsApp</span>
+</a>
 
 <div id="layer"></div>
+<div id="vlayer"></div>
 
 <script>
 var PHONE="22997148363", PHONE_TXT="+229 97 14 83 63", BRAND="Academy 21";
-var CATS=["Nutrition et boissons","Soins et hygiène","Hygiène intime","Santé de l'homme","Sommeil et bien-être"];
+var CATS=["Livres et guides","Nutrition et boissons","Soins et hygiène","Hygiène intime","Santé de l'homme","Sommeil et bien-être"];
+var BOOK_ORDER="Bonjour "+BRAND+", je souhaite commander le livre « La pharmacie est dans ton assiette » de N'Djonisse Hermann Hounwanou Tovodounon (500 remèdes naturels). Merci de me confirmer le prix et les modalités de livraison.";
 var P=[
-{id:"alpha-meta",n:"Alpha Meta",cat:CATS[0],c1:"#E58A2B",c2:"#F4C46B",sub:"Aliment de bien-être cellulaire, en programme de 28 jours.",dur:"1:02",
+{id:"livre-pharmacie-assiette",n:"La pharmacie est dans ton assiette",cat:CATS[0],c1:"#0C261F",c2:"#2F5C48",bg:"#0F2C22",book:true,
+ sub:"Le livre de N'Djonisse Hermann Hounwanou Tovodounon : 500 remèdes naturels inspirés des fruits et légumes.",
+ img:"./livre-pharmacie-assiette.jpg",hd:"./livre-pharmacie-assiette-hd.jpg",w:785,h:1080,fit:"contain",
+ tag:"Nouveau",
+ order:BOOK_ORDER,
+ d:"Et si votre meilleure pharmacie se trouvait dans votre assiette ? Dans « La pharmacie est dans ton assiette », l'auteur invite chacun à redécouvrir le pouvoir des aliments que nous consommons chaque jour. À travers 500 remèdes naturels inspirés des fruits et légumes, le livre explique comment mieux se nourrir, préserver son bien-être et adopter de meilleures habitudes de vie. Parce que la santé commence aussi dans notre assiette, chaque repas devient une occasion de prendre soin de soi.",
+ b:["500 remèdes naturels inspirés des fruits et légumes","Mieux se nourrir au quotidien, simplement et durablement","Préserver son bien-être, son énergie et ses défenses","Adopter de meilleures habitudes de vie, en famille","Un guide pratique, à consulter à chaque repas","Format broché, prix et disponibilité sur WhatsApp"],
+ note:"Les remèdes présentés accompagnent une hygiène de vie et ne remplacent pas un avis médical. En cas de maladie, de grossesse ou de traitement en cours, consultez un professionnel de santé."},
+{id:"alpha-meta",n:"Alpha Meta",cat:CATS[1],c1:"#E58A2B",c2:"#F4C46B",sub:"Aliment de bien-être cellulaire, en programme de 28 jours.",dur:"1:02",hd:"./alpha-meta-hd.jpg",w:480,h:368,
  d:"Alpha Meta est un aliment de bien-être conçu pour accompagner une alimentation équilibrée. Le fabricant le présente comme un soutien à la vitalité des cellules, à la digestion et à l'énergie au quotidien.",
  b:["Programme de 28 jours présenté en vidéo","Soutien à l'énergie et à la vitalité","Accompagne la digestion et le confort intestinal","Pensé pour compléter une alimentation équilibrée"]},
-{id:"cafe-zenbru",n:"Café ZenBru au Ginseng",cat:CATS[0],c1:"#6B4423",c2:"#C98A4B",sub:"Café au ginseng coréen pour une énergie durable, sans trac.",dur:"1:03",
+{id:"cafe-zenbru",n:"Café ZenBru au Ginseng",cat:CATS[1],c1:"#6B4423",c2:"#C98A4B",sub:"Café au ginseng coréen pour une énergie durable, sans trac.",dur:"1:03",hd:"./cafe-zenbru-hd.jpg",w:380,h:350,
  d:"Un mélange de grains de café robustes et d'extrait de ginseng coréen. ZenBru offre un coup de fouet durable sans l'effet nerveux d'un café classique.",
  b:["Énergie durable, sans trac","Faible acidité, doux pour les estomacs sensibles","Faible indice glycémique","Antioxydants du ginseng, pour la concentration et la mémoire"]},
-{id:"dentifrice-ezeno",n:"Dentifrice Ezeno aux racines de Ginseng",cat:CATS[1],c1:"#2A8C82",c2:"#8FD6CC",sub:"Soin des dents et des gencives, haleine fraîche.",dur:"0:57",
+{id:"dentifrice-ezeno",n:"Dentifrice Ezeno aux racines de Ginseng",cat:CATS[2],c1:"#2A8C82",c2:"#8FD6CC",sub:"Soin des dents et des gencives, haleine fraîche.",dur:"0:57",hd:"./dentifrice-ezeno-hd.jpg",w:480,h:272,
  d:"Ezeno est un dentifrice aux racines de ginseng qui nettoie en profondeur, rafraîchit l'haleine et prend soin des gencives. Sa texture est reconnue pour sa qualité.",
  b:["Renforce l'émail des dents","Aide à réduire le gonflement et le saignement des gencives","Renforce et resserre la gencive","Favorise la régénération du tissu gingival","Rafraîchit l'haleine","Adapté aux dents et gencives sensibles"]},
-{id:"savon-minossed",n:"Savon nettoyant Minossed au Ginseng",cat:CATS[1],c1:"#C9A227",c2:"#F1E08A",sub:"Savon naturel à 4 ingrédients végétaux, enrichi en ginseng.",dur:"1:18",
+{id:"savon-minossed",n:"Savon nettoyant Minossed au Ginseng",cat:CATS[2],c1:"#C9A227",c2:"#F1E08A",sub:"Savon naturel à 4 ingrédients végétaux, enrichi en ginseng.",dur:"1:18",hd:"./savon-minossed-hd.jpg",w:368,h:208,
  d:"Une formule raffinée à base de plantes, pour un nettoyage doux qui nourrit la peau. Elle contient de l'huile de coco, de l'huile d'arbre à thé, du ginseng et du sophora flavescens.",
  b:["4 ingrédients d'origine végétale : coco, arbre à thé, ginseng, sophora flavescens","Nettoie et nourrit à la fois","Particules de feuilles d'or pour l'éclat de la peau","Fabriqué avec la nanotechnologie pour une meilleure pénétration","Résultats annoncés par le fabricant : peau plus ferme (+13 %) et plus douce (+14 %)"]},
-{id:"angel-moon-serviettes",n:"Serviettes hygiéniques Angel Moon",cat:CATS[2],c1:"#7FB6E6",c2:"#CFE6F7",sub:"Serviettes à bande à ions négatifs, pour le confort et la fraîcheur.",img:"./angel-moon-serviettes.jpg",
+{id:"angel-moon-serviettes",n:"Serviettes hygiéniques Angel Moon",cat:CATS[3],c1:"#7FB6E6",c2:"#CFE6F7",sub:"Serviettes à bande à ions négatifs, pour le confort et la fraîcheur.",img:"./angel-moon-serviettes.jpg",w:900,h:900,
  d:"Angel Moon est une gamme de serviettes hygiéniques dotée d'une bande à ions négatifs. Elle est conçue pour un contact doux avec la peau, une friction minimale et une sensation de fraîcheur.",
  b:["Bande à ions négatifs Angel Moon","Friction minimale entre la peau et la surface","Conçues pour le confort et l'hygiène intime","Aide à limiter les mauvaises odeurs","Références Jour, Nuit et protège-slip"]},
-{id:"angel-moon-proteges-slips",n:"Protège-slips Angel Moon",cat:CATS[2],c1:"#F0A9C4",c2:"#F9D9E5",sub:"Protège-slips fins, emballage scellé facile à ouvrir.",img:"./angel-moon-proteges-slips.jpg",
+{id:"angel-moon-proteges-slips",n:"Protège-slips Angel Moon",cat:CATS[3],c1:"#F0A9C4",c2:"#F9D9E5",sub:"Protège-slips fins, emballage scellé facile à ouvrir.",img:"./angel-moon-proteges-slips.jpg",w:720,h:720,
  d:"Le protège-slip Angel Moon accompagne vos journées avec discrétion. Il intègre la bande à ions négatifs de la gamme et un emballage pensé pour l'hygiène.",
  b:["Ultra fin (0,6)","Emballage facile à ouvrir, sans plis, ouverture scellée","Bande à ions négatifs","Fraîcheur et confort au quotidien"]},
-{id:"alpha-v-max",n:"Alpha V-Max",cat:CATS[3],c1:"#5B3A8C",c2:"#B79BE0",sub:"Complément de vitalité masculine aux plantes naturelles.",dur:"0:59",
+{id:"alpha-v-max",n:"Alpha V-Max",cat:CATS[4],c1:"#5B3A8C",c2:"#B79BE0",sub:"Complément de vitalité masculine aux plantes naturelles.",dur:"0:59",hd:"./alpha-v-max-hd.jpg",w:464,h:154,
  d:"Alpha V-Max est un complément pour la vitalité masculine, formulé avec des ingrédients naturels : cordyceps, ganoderma, baies de goji et pépins de raisin. Programme de 48 jours présenté en vidéo. Réservé aux adultes.",
  b:["Cordyceps, ganoderma, baies de goji, pépins de raisin","Soutien à l'endurance physique et à la vitalité","Soutien au système immunitaire","Programme de 48 jours"],note:"Demandez conseil à un professionnel de santé en cas de maladie ou de traitement."},
-{id:"alpha-spin-ultra",n:"Alpha Spin Ultra",cat:CATS[4],c1:"#1F6FB5",c2:"#7FC1F0",sub:"Harmoniseur de fréquences pour l'eau et l'environnement.",dur:"3:21",
+{id:"alpha-spin-ultra",n:"Alpha Spin Ultra",cat:CATS[5],c1:"#1F6FB5",c2:"#7FC1F0",sub:"Harmoniseur de fréquences pour l'eau et l'environnement.",dur:"3:21",hd:"./alpha-spin-ultra-hd.jpg",w:466,h:432,
  d:"Alpha Spin Ultra est un outil de bien-être qui harmonise les fréquences. Selon le fabricant, il dynamise la qualité de l'eau et atténue l'effet des ondes électromagnétiques des appareils du quotidien (téléphones, Wi-Fi, ordinateurs).",
  b:["Pensé pour l'environnement électromagnétique du quotidien","Dynamise l'eau du robinet, selon le fabricant","Appareil de bien-être, simple à utiliser","Vidéo explicative de 3 minutes"]},
-{id:"ismart-s3-couchage",n:"Système de couchage iSMART S3",cat:CATS[4],c1:"#2D5C7A",c2:"#9CCBE0",sub:"Système de couchage intelligent pour un sommeil confortable.",dur:"2:58",
+{id:"ismart-s3-couchage",n:"Système de couchage iSMART S3",cat:CATS[5],c1:"#2D5C7A",c2:"#9CCBE0",sub:"Système de couchage intelligent pour un sommeil confortable.",dur:"2:58",hd:"./ismart-s3-couchage-hd.jpg",w:480,h:296,
  d:"iSMART S3 est un système de couchage intelligent. Grâce aux fibres de biomagnétisme et aux ions négatifs, il est conçu pour un sommeil plus confortable et une meilleure circulation pendant la nuit.",
  b:["Fibres de biomagnétisme pour le confort et la circulation","Émet des ions négatifs","Hygiénique : anti-bactérien et anti-odeur","Soutient la posture pendant le sommeil"]},
-{id:"oreiller-ismart-s3",n:"Oreiller iSMART S3 Zéro Gravité",cat:CATS[4],c1:"#3B4A9E",c2:"#A8B2F0",sub:"Oreiller double face, ajustement parfait pour la nuit.",img:"./oreiller-ismart-s3.jpg",fit:"contain",
+{id:"oreiller-ismart-s3",n:"Oreiller iSMART S3 Zéro Gravité",cat:CATS[5],c1:"#3B4A9E",c2:"#A8B2F0",sub:"Oreiller double face, ajustement parfait pour la nuit.",img:"./oreiller-ismart-s3.jpg",w:635,h:900,fit:"contain",
  d:"L'oreiller iSMART S3 de Bzzworld est conçu pour améliorer la qualité de votre sommeil. Une face en gel fonctionnel, une face en fibres à ions négatifs, et une conception Zéro Gravité qui épouse la tête et la nuque.",
  b:["Double face : gel fonctionnel et fibres à ions négatifs","Régulation de la température","Soutien ergonomique, flexible et indéformable","Propriétés antibactériennes et hypoallergéniques","Aide à la détente et à la relaxation"]}
 ];
 var $=function(s,r){return (r||document).querySelector(s)};
 var cart={}; try{cart=JSON.parse(localStorage.getItem("at_cart")||"{}")||{}}catch(e){cart={}}
 function save(){try{localStorage.setItem("at_cart",JSON.stringify(cart))}catch(e){}}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function cover(p,big){
+function esc(s){return String(s).replace(/[&<>\"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]})}
+function find(id){for(var i=0;i<P.length;i++){if(P[i].id===id)return P[i]}return null}
+
+/* Les visuels d'origine sont de petite taille : on évite l'étirement (cause de flou).
+   fit:"contain" = image entière sur fond dégradé ; sinon recadrage couvrant. */
+var CONTAIN={"dentifrice-ezeno":1,"savon-minossed":1,"alpha-v-max":1,"ismart-s3-couchage":1,"alpha-meta":1};
+function isContain(p){return p.fit==="contain"||(!p.fit&&p.dur&&CONTAIN[p.id])}
+function bg(p){return "background:linear-gradient(150deg,"+p.c1+","+p.c2+")"}
+
+/* --- vignettes avec srcset (2 résolutions) pour un rendu net sur écrans Retina --- */
+function imgTag(p,mode){
+  var src=p.img||p.poster, hd=p.hd, W=p.w, H=p.h;
+  if(!src)return "";
+  var sizes=mode==="modal"?'(max-width:760px) 100vw, 46%':mode==="viewer"?'(max-width:900px) 100vw, 70vw':'(max-width:900px) 45vw, 22vw';
+  var out='<img src="'+src+'"';
+  if(hd&&W)out+=' srcset="'+src+' '+W+'w, '+hd+' '+(W*2)+'w" sizes="'+sizes+'"';
+  if(W&&H)out+=' width="'+W+'" height="'+H+'"';
+  out+=' alt="'+esc(p.n)+'" loading="'+(mode==="viewer"||mode==="hero"?"eager":"lazy")+'" decoding="async"';
+  if(isContain(p))out+=' class="contain"';
+  return out+'>';
+}
+function cover(p){
   var ini=p.n.split(" ").filter(function(w){return w.length>2&&w[0]===w[0].toUpperCase()}).slice(0,2).map(function(w){return w[0]}).join("")||p.n[0];
-  return '<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+esc(p.n)+'"><defs><linearGradient id="g'+p.id+(big?'b':'')+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+p.c1+'"/><stop offset="1" stop-color="'+p.c2+'"/></linearGradient></defs><rect width="400" height="400" fill="url(#g'+p.id+(big?'b':'')+')"/><g fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"><circle cx="300" cy="110" r="70"/><circle cx="300" cy="110" r="120"/><circle cx="300" cy="110" r="170"/></g><circle cx="110" cy="320" r="90" fill="#fff" fill-opacity=".14"/><text x="38" y="232" font-family="Bricolage Grotesque,Georgia,serif" font-weight="700" font-size="120" fill="#fff" fill-opacity=".95">'+esc(ini)+'</text><text x="40" y="300" font-family="Figtree,sans-serif" font-weight="600" font-size="20" fill="#fff" fill-opacity=".9">'+esc(p.cat)+'</text></svg>';
+  return '<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+esc(p.n)+'"><defs><linearGradient id="g'+p.id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+p.c1+'"/><stop offset="1" stop-color="'+p.c2+'"/></linearGradient></defs><rect width="400" height="400" fill="url(#g'+p.id+')"/><g fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"><circle cx="300" cy="110" r="70"/><circle cx="300" cy="110" r="120"/></g><circle cx="110" cy="320" r="90" fill="#fff" fill-opacity=".14"/><text x="38" y="232" font-family="Bricolage Grotesque,Georgia,serif" font-weight="700" font-size="120" fill="#fff" fill-opacity=".95">'+esc(ini)+'</text><text x="40" y="300" font-family="Figtree,sans-serif" font-weight="600" font-size="20" fill="#fff" fill-opacity=".9">'+esc(p.cat)+'</text></svg>';
 }
-var CONTAIN={"dentifrice-ezeno":1,"savon-minossed":1,"alpha-v-max":1,"ismart-s3-couchage":1};
 P.forEach(function(p){if(p.dur&&!p.img)p.poster="./"+p.id+".jpg"});
-function media(p,big){
-  if(p.img)return '<img src="'+p.img+'" alt="'+esc(p.n)+'" loading="lazy">';
-  if(p.poster)return '<img class="'+(CONTAIN[p.id]?'pc':'')+'" src="'+p.poster+'" alt="'+esc(p.n)+'" loading="lazy" style="background:linear-gradient(135deg,'+p.c1+','+p.c2+')">';
-  return cover(p,big);
+function media(p,mode){
+  mode=mode||"card";
+  if(p.img||p.poster)return imgTag(p,mode);
+  return cover(p);
 }
+
 var state={cat:"Tous",q:"",sort:"def"};
+function catCount(c){return P.filter(function(p){return c==="Tous"||p.cat===c}).length}
 function renderChips(){
   var all=["Tous"].concat(CATS);
-  $("#chips").innerHTML=all.map(function(c){return '<button class="chip" aria-pressed="'+(state.cat===c)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join("");
+  $("#chips").innerHTML=all.map(function(c){
+    return '<button class="chip" aria-pressed="'+(state.cat===c)+'" data-c="'+esc(c)+'">'+esc(c)+'<small>'+catCount(c)+'</small></button>'}).join("");
 }
 function list(){
   var q=state.q.trim().toLowerCase();
@@ -425,47 +742,255 @@ function list(){
 function renderGrid(){
   var r=list();
   $("#grid").innerHTML=r.length?r.map(function(p){
-    return '<article class="card"><button class="img'+(p.fit==="contain"?" contain":"")+'" data-open="'+p.id+'" aria-label="Voir '+esc(p.n)+'">'+media(p)+'<span class="tag">'+esc(p.cat)+'</span>'+(p.dur?'<span class="vid">▶ Vidéo '+p.dur+'</span>':'')+'</button><div class="body"><h3>'+esc(p.n)+'</h3><p class="sub">'+esc(p.sub)+'</p><p class="price">Prix sur demande</p><div class="row"><button class="btn btn-line btn-sm" data-open="'+p.id+'">Détails</button><button class="btn btn-main btn-sm" data-add="'+p.id+'">Ajouter</button></div></div></article>';
-  }).join(""):'<div class="empty" style="grid-column:1/-1">Aucun produit ne correspond à « '+esc(state.q)+' ». Essayez un autre mot ou écrivez-nous sur WhatsApp.</div>';
-  $("#count").textContent=r.length+" produit"+(r.length>1?"s":"")+" affiché"+(r.length>1?"s":"");
+    return '<article class="card'+(p.book?" is-book":"")+'">'+
+      '<button class="img'+(isContain(p)?" contain":"")+'" data-view="'+p.id+'" aria-label="Agrandir la photo : '+esc(p.n)+'" style="'+(isContain(p)?(p.bg?"background:"+p.bg:"background:var(--surface2)"):bg(p))+'">'+
+        media(p,"card")+
+        '<span class="tag'+(p.tag?" gold":"")+'">'+esc(p.tag||p.cat)+'</span>'+
+        (p.dur?'<span class="vid">▶ Vidéo '+p.dur+'</span>':'')+
+        '<span class="zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></span>'+
+      '</button>'+
+      '<div class="body">'+
+        '<h3><button data-open="'+p.id+'" style="text-align:left;font:inherit;color:inherit;cursor:pointer">'+esc(p.n)+'</button></h3>'+
+        '<p class="sub">'+esc(p.sub)+'</p>'+
+        '<p class="price">Prix sur demande</p>'+
+        '<div class="row">'+
+          '<button class="btn btn-line btn-sm" data-open="'+p.id+'">Détails</button>'+
+          '<button class="btn '+(p.book?"btn-gold":"btn-main")+' btn-sm" data-add="'+p.id+'">Ajouter</button>'+
+        '</div>'+
+      '</div></article>';
+  }).join(""):'<div class="empty">Aucun produit ne correspond à « '+esc(state.q)+' ». Essayez un autre mot ou écrivez-nous sur WhatsApp.</div>';
+  $("#count").textContent=r.length+" produit"+(r.length>1?"s":"")+" affiché"+(r.length>1?"s":"")+(state.cat!=="Tous"?" dans « "+state.cat+" »":"");
 }
 function renderHero(){
-  var pick=["angel-moon-serviettes","oreiller-ismart-s3","cafe-zenbru","dentifrice-ezeno"].map(function(id){return P.filter(function(p){return p.id===id})[0]});
-  $("#mosaic").innerHTML=pick.map(function(p){return '<figure>'+media(p,1)+'<figcaption>'+esc(p.n.split(" ").slice(0,2).join(" "))+'</figcaption></figure>'}).join("");
+  var pick=["livre-pharmacie-assiette","angel-moon-serviettes","oreiller-ismart-s3","cafe-zenbru"].map(function(id){return find(id)});
+  $("#mosaic").innerHTML=pick.map(function(p){
+    return '<figure style="'+(isContain(p)?"background:#0F2C22":bg(p))+'">'+media(p,"hero")+'<figcaption>'+esc(p.book?"Le livre · 500 remèdes":p.n.split(" ").slice(0,2).join(" "))+'</figcaption></figure>'}).join("");
 }
 function renderVideos(){
   $("#vrow").innerHTML=P.filter(function(p){return p.dur}).map(function(p){
-    return '<button class="vcard" data-vid="'+p.id+'"><span class="thumb">'+media(p,1)+'<span class="play"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span><span class="wm">'+PHONE_TXT+'</span><span class="dur">'+p.dur+'</span></span><strong>'+esc(p.n)+'</strong><small>'+esc(p.cat)+'</small></button>';
+    return '<button class="vcard" data-vid="'+p.id+'"><span class="thumb" style="'+bg(p)+'">'+media(p,"card")+
+      '<span class="play"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span>'+
+      '<span class="wm">'+PHONE_TXT+'</span><span class="dur">'+p.dur+'</span></span>'+
+      '<strong>'+esc(p.n)+'</strong><small>'+esc(p.cat)+'</small></button>';
   }).join("");
 }
-function find(id){return P.filter(function(p){return p.id===id})[0]}
 function waLink(text){return "https://wa.me/"+PHONE+"?text="+encodeURIComponent(text)}
-function close(){$("#layer").innerHTML="";document.body.style.overflow=""}
+function orderLink(p){return waLink(p.order||("Bonjour "+BRAND+", je souhaite commander / avoir le prix : "+p.n+"."))}
+
+/* ---------- sélection (panier) ---------- */
+function count(){var n=0;for(var k in cart)n+=cart[k];$("#cartCount").textContent=n;return n}
+function toast(t){var el=document.createElement("div");el.className="toast";el.textContent=t;document.body.appendChild(el);setTimeout(function(){el.remove()},1900)}
+function add(id){cart[id]=(cart[id]||0)+1;save();count();toast(find(id).book?"Livre ajouté à ma sélection":"Ajouté à ma sélection");}
+
+/* ---------- verrouillage du défilement (superpositions cumulables) ---------- */
+var locks={modal:false,lb:false};
+function lock(){document.body.style.overflow="hidden"}
+function unlock(){if(!locks.modal&&!locks.lb)document.body.style.overflow=""}
+function close(){locks.modal=false;$("#layer").innerHTML="";if(locks.lb){locks.lb=false}$("#vlayer").innerHTML="";unlock()}
+
+/* ---------- fiche produit ---------- */
 function openProduct(id){
   var p=find(id); if(!p)return;
-  $("#layer").innerHTML='<div class="ov" data-close><div class="modal" role="dialog" aria-modal="true" aria-label="'+esc(p.n)+'"><button class="xbtn" data-close aria-label="Fermer">×</button><div class="m-media'+(p.fit==="contain"?" contain":"")+'">'+media(p,1)+'</div><div class="m-body"><span class="note">'+esc(p.cat)+'</span><h2>'+esc(p.n)+'</h2><p>'+esc(p.d)+'</p><ul>'+p.b.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'+(p.note?'<p class="note">'+esc(p.note)+'</p>':'')+'<p class="price" style="color:var(--gold);font-weight:600">Prix et disponibilité : demandez sur WhatsApp</p><div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn btn-main" data-add="'+p.id+'" data-stay>Ajouter à ma sélection</button><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink("Bonjour, je souhaite commander / avoir le prix : "+p.n)+'">Commander sur WhatsApp</a>'+(p.dur?'<button class="btn btn-line" data-vid="'+p.id+'">▶ Voir la vidéo</button>':'')+'</div></div></div></div>';
-  document.body.style.overflow="hidden";
-}
+  $("#layer").innerHTML='<div class="ov" data-close><div class="modal" role="dialog" aria-modal="true" aria-label="'+esc(p.n)+'" tabindex="-1">'+
+    '<button class="xbtn" data-close aria-label="Fermer">×</button>'+
+    '<div class="m-media'+(isContain(p)?" contain":"")+'" data-view="'+p.id+'" role="button" tabindex="0" aria-label="Agrandir la photo" style="'+(isContain(p)?(p.bg?"background:"+p.bg:""):bg(p))+'">'+media(p,"modal")+
+      (p.img||p.poster?'<span class="zoom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>Zoom</span>':'')+'</div>'+
+    '<div class="m-body">'+
+      '<span class="note">'+(p.tag?'<b style="color:var(--gold)">'+esc(p.tag)+' · </b>':'')+esc(p.cat)+'</span>'+
+      '<h2>'+esc(p.n)+'</h2>'+
+      (p.book?'<p class="note" style="font-family:var(--f-book);font-style:italic;font-size:1.02rem;color:var(--muted)">500 remèdes naturels prouvés pour se soigner, se protéger et vivre en pleine santé — N\'Djonisse Hermann Hounwanou Tovodounon</p>':'')+
+      '<p>'+esc(p.d)+'</p>'+
+      '<ul class="bul">'+p.b.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'+
+      (p.note?'<p class="note">'+esc(p.note)+'</p>':'')+
+      '<p class="price" style="color:var(--gold);font-weight:700">Prix et disponibilité : demandez sur WhatsApp</p>'+
+      '<div style="display:flex;gap:.6rem;flex-wrap:wrap">'+
+        '<a class="btn '+(p.book?"btn-gold":"btn-wa")+'" target="_blank" rel="noopener" href="'+orderLink(p)+'">Commander sur WhatsApp</a>'+
+        '<button class="btn btn-line" data-add="'+p.id+'">Ajouter</button>'+
+        (p.dur?'<button class="btn btn-line" data-vid="'+p.id+'">▶ Voir la vidéo</button>':'')+
+      '</div>'+
+    '</div></div></div>';
+  locks.modal=true;lock();
+  var m=$("#layer .modal"); if(m)m.focus();}
+
+/* ---------- vidéo ---------- */
 function openVideo(id){
   var p=find(id); if(!p)return;
-  $("#layer").innerHTML='<div class="ov" data-close><div class="modal vmodal" role="dialog" aria-modal="true" aria-label="Vidéo '+esc(p.n)+'"><button class="xbtn" data-close aria-label="Fermer">×</button><div class="vwrap"><video id="vp" controls playsinline preload="metadata" poster="./'+p.id+'.jpg" controlslist="nodownload"><source src="./'+p.id+'.mp4" type="video/mp4"></video><div class="vmiss" id="vmiss"><strong style="font-size:1.2rem">'+esc(p.n)+'</strong><p>La vidéo arrive bientôt. Demandez-la dès maintenant sur WhatsApp.</p><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink("Bonjour, pouvez-vous m'envoyer la vidéo de : "+p.n)+'">Demander la vidéo</a></div></div></div></div>';
-  document.body.style.overflow="hidden";
+  $("#layer").innerHTML='<div class="ov" data-close><div class="modal vmodal" role="dialog" aria-modal="true" aria-label="Vidéo '+esc(p.n)+'"><button class="xbtn" data-close aria-label="Fermer">×</button><div class="vwrap"><video id="vp" controls playsinline preload="metadata" poster="'+(p.img||p.poster||"")+'" controlslist="nodownload"><source src="./'+p.id+'.mp4" type="video/mp4"></video><div class="vmiss" id="vmiss"><strong style="font-size:1.2rem">'+esc(p.n)+'</strong><p>La vidéo arrive bientôt. Demandez-la dès maintenant sur WhatsApp.</p><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink("Bonjour, pouvez-vous m'envoyer la vidéo de : "+p.n)+'">Demander la vidéo</a></div><span class="wm2">'+PHONE_TXT+'</span></div></div></div>';
+  locks.modal=true;lock();
   var v=$("#vp"),s=v.querySelector("source");
   var fail=function(){$("#vmiss").classList.add("on");v.style.visibility="hidden"};
   s.addEventListener("error",fail); v.addEventListener("error",fail);
 }
-function count(){var n=0;for(var k in cart)n+=cart[k];$("#cartCount").textContent=n;return n}
-function toast(t){var el=document.createElement("div");el.className="toast";el.textContent=t;document.body.appendChild(el);setTimeout(function(){el.remove()},1800)}
-function add(id){cart[id]=(cart[id]||0)+1;save();count();toast("Ajouté à ma sélection")}
+
+/* ---------- visionneuse plein écran : jamais d'agrandissement flou ---------- */
+var LB={items:[],i:0,scale:1,tx:0,ty:0};
+function lbReset(){LB.scale=1;LB.tx=0;LB.ty=0}
+function lbApply(){
+  var f=$("#lbFig"); if(!f)return;
+  f.style.transform="translate("+LB.tx+"px,"+LB.ty+"px) scale("+LB.scale+")";
+  f.classList.toggle("zoomed",LB.scale>1.01);
+}
+function lbRender(){
+  var it=LB.items[LB.i]; if(!it)return;
+  lbReset();
+  var srcset=it.hd?'src="'+it.src+'" srcset="'+it.src+' '+it.w+'w, '+it.hd+' '+(it.w*2)+'w" sizes="(max-width:900px) 100vw, 900px"':
+    (it.w?'src="'+it.src+'" width="'+it.w+'" height="'+it.h+'"':'src="'+it.src+'"');
+  $("#vlayer").innerHTML='<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo : '+esc(it.title)+'">'+
+    '<div class="lb-bg" style="background-image:url(\''+it.src+'\')" aria-hidden="true"></div>'+
+    '<div class="lb-top">'+
+      '<button class="lb-ico" id="lbClose" aria-label="Fermer">×</button>'+
+      '<div class="lb-cap"><strong>'+esc(it.title)+'</strong><small>'+esc(it.sub||"")+(it.w?" · "+it.w+"×"+it.h+" px":"")+'</small></div>'+
+      (it.dur?'<button class="lb-ico" id="lbPlay" aria-label="Lire la vidéo">▶</button>':'')+
+    '</div>'+
+    '<div class="lb-stage" id="lbStage">'+
+      '<figure class="lb-fig" id="lbFig" style="--nat-w:'+(it.w?Math.min(it.hd?it.w*2:it.w,1400)+'px':'100%')+'"><img '+srcset+' alt="'+esc(it.title)+'" decoding="async" fetchpriority="high"></figure>'+
+      '<button class="lb-nav prev" id="lbPrev" aria-label="Image précédente"'+(LB.items.length>1?"":" hidden")+'>‹</button>'+
+      '<button class="lb-nav next" id="lbNext" aria-label="Image suivante"'+(LB.items.length>1?"":" hidden")+'>›</button>'+
+      '<div class="lb-hint" id="lbHint">'+(LB.items.length>1?"Touchez pour zoomer · glissez pour changer d'image":"Touchez pour zoomer de façon nette")+'</div>'+
+    '</div>'+
+    '<div class="lb-bot">'+
+      '<button class="lb-ico" id="lbOut" aria-label="Réduire">−</button>'+
+      '<button class="lb-ico" id="lbFit" aria-label="Taille réelle">1:1</button>'+
+      '<button class="lb-ico" id="lbIn" aria-label="Agrandir">+</button>'+
+    '</div></div>';
+  locks.lb=true;lock();
+  lbBind();
+  var c=$("#lbClose"); if(c)c.focus();
+}
+function lbBind(){
+  var el=$("#lb"),fig=$("#lbFig"),stage=$("#lbStage");
+  if(!el)return;
+  el.addEventListener("click",function(e){e.stopPropagation()});
+  $("#lbClose").onclick=closeLB;
+  var pv=$("#lbPrev"),nx=$("#lbNext");
+  if(pv)pv.onclick=function(){lbGo(LB.i-1)};
+  if(nx)nx.onclick=function(){lbGo(LB.i+1)};
+  $("#lbIn").onclick=function(){lbZoom(LB.scale*1.6)};
+  $("#lbOut").onclick=function(){lbZoom(LB.scale/1.6)};
+  $("#lbFit").onclick=function(){lbReset();lbApply()};
+  var pl=$("#lbPlay"); if(pl)pl.onclick=function(){closeLB();openVideo(LB.items[LB.i].id)};
+
+  // pincement (2 doigts)
+  var pinch0=0,scale0=1;
+  function dist(t){var dx=t[0].clientX-t[1].clientX,dy=t[0].clientY-t[1].clientY;return Math.sqrt(dx*dx+dy*dy)}
+  // glisser / taper
+  var pts={},n=0,sx=0,sy=0,ox=0,oy=0,moved=false,t0=0;
+  stage.addEventListener("pointerdown",function(e){
+    n++;pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    if(n===2){pinch0=dist(Object.keys(pts).map(function(k){return pts[k]}));scale0=LB.scale}
+    else{sx=e.clientX;sy=e.clientY;ox=LB.tx;oy=LB.ty;moved=false;t0=Date.now()}
+    if(stage.setPointerCapture)try{stage.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  stage.addEventListener("pointermove",function(e){
+    if(!pts[e.pointerId])return;
+    pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    if(n>=2&&pinch0){lbZoom(scale0*dist(Object.keys(pts).map(function(k){return pts[k]}))/pinch0);moved=true;return}
+    var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(Math.abs(dx)>6||Math.abs(dy)>6)moved=true;
+    if(LB.scale>1.01){LB.tx=ox+dx;LB.ty=oy+dy;fig.classList.add("drag");lbApply()}
+  });
+  function up(e){
+    if(!pts[e.pointerId])return;
+    delete pts[e.pointerId];n=Math.max(0,n-1);
+    fig.classList.remove("drag");
+    if(pinch0){pinch0=0;return}
+    var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(!moved&&Date.now()-t0<400){ // simple tape => zoom net centré sur le point touché
+      if(LB.scale>1.01){lbReset();lbApply()}
+      else{
+        var r=fig.getBoundingClientRect();
+        LB.tx=(r.left+r.width/2-e.clientX)*1.9;
+        LB.ty=(r.top+r.height/2-e.clientY)*1.9;
+        lbZoom(2.1,true);
+      }
+      var h=$("#lbHint"); if(h)h.classList.add("gone");
+      return;
+    }
+    if(moved&&LB.scale<=1.01&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)){lbGo(LB.i+(dx<0?1:-1))}
+    else if(moved&&LB.scale>1.01){lbClamp()}
+  }
+  stage.addEventListener("pointerup",up);
+  stage.addEventListener("pointercancel",function(e){if(pts[e.pointerId]){delete pts[e.pointerId];n=Math.max(0,n-1)}});
+  stage.addEventListener("wheel",function(e){e.preventDefault();lbZoom(LB.scale*(e.deltaY<0?1.15:0.87))},{passive:false});
+  el.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight")lbGo(LB.i+1);
+    else if(e.key==="ArrowLeft")lbGo(LB.i-1);
+    else if(e.key==="+"||e.key==="=")lbZoom(LB.scale*1.4);
+    else if(e.key==="-")lbZoom(LB.scale/1.4);
+  });
+}
+function stage_h(){var s=$("#lbStage");return s?s.clientHeight:window.innerHeight}
+function lbZoom(v,quiet){
+  LB.scale=Math.max(1,Math.min(isFinite(v)?v:1,3.4));
+  if(LB.scale<=1.01){LB.tx=0;LB.ty=0}
+  else lbClamp();
+  lbApply();
+}
+function lbClamp(){
+  var f=$("#lbFig"); if(!f)return;
+  var sw=window.innerWidth,sh=stage_h();
+  var limX=Math.max(0,(f.offsetWidth*LB.scale-sw)/2)+30;
+  var limY=Math.max(0,(f.offsetHeight*LB.scale-sh)/2)+30;
+  LB.tx=Math.max(-limX,Math.min(limX,LB.tx));
+  LB.ty=Math.max(-limY,Math.min(limY,LB.ty));
+}
+function lbGo(i){
+  if(!LB.items.length)return;
+  LB.i=(i+LB.items.length)%LB.items.length;
+  lbRender();
+}
+function closeLB(){$("#vlayer").innerHTML="";locks.lb=false;unlock()}
+
+/* rassemble les visuels disponibles, dans l'ordre affiché, pour naviguer de l'un à l'autre */
+function galleryFrom(ids){
+  var out=[];
+  ids.forEach(function(id){
+    var p=find(id);
+    if(!p)return;
+    var src=p.img||p.poster;
+    if(!src)return;
+    out.push({id:p.id,src:src,hd:p.hd||"",w:p.w||0,h:p.h||0,title:p.n,sub:p.cat,dur:p.dur||""});
+  });
+  return out;
+}
+function openViewer(id){
+  var p=find(id); if(!p)return;
+  if(!(p.img||p.poster))return openProduct(id);
+  var ids=list().map(function(x){return x.id});
+  if(ids.indexOf(id)<0)ids=[id];
+  var g=galleryFrom(ids);
+  if(!g.length)return;
+  LB.items=g; LB.i=Math.max(0,g.map(function(x){return x.id}).indexOf(id));
+  lbRender();
+}
+
+/* ---------- tiroir de sélection ---------- */
 function openCart(){
   document.querySelectorAll(".toast").forEach(function(t){t.remove()});
   var ids=Object.keys(cart).filter(function(k){return cart[k]>0&&find(k)});
-  var items=ids.map(function(id){var p=find(id);return '<div class="item"><div class="th">'+media(p)+'</div><div><strong>'+esc(p.n)+'</strong></div><div class="qty"><button data-dec="'+id+'" aria-label="Moins">−</button><b>'+cart[id]+'</b><button data-inc="'+id+'" aria-label="Plus">+</button></div></div>'}).join("");
-  $("#layer").innerHTML='<div class="ov" data-close style="justify-content:flex-end;align-items:stretch;padding:0"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="Ma sélection"><header><h2>Ma sélection</h2><button class="themebtn" data-close aria-label="Fermer">×</button></header><div class="dlist">'+(items||'<div class="empty">Votre sélection est vide. Ajoutez des produits depuis le catalogue.</div>')+'</div><div class="dfoot"><label class="note" for="oname">Votre nom (facultatif)</label><input id="oname" autocomplete="name"><label class="note" for="ocity">Ville de livraison (facultatif)</label><input id="ocity" autocomplete="address-level2"><button class="btn btn-wa" id="send" '+(items?"":"disabled")+'>Envoyer ma commande sur WhatsApp</button><button class="btn btn-line btn-sm" id="clear" '+(items?"":"disabled")+'>Vider la sélection</button></div></aside>';
+  var items=ids.map(function(id){var p=find(id);
+    return '<div class="item"><button class="th" data-view="'+id+'" aria-label="Agrandir : '+esc(p.n)+'">'+media(p,"card")+'</button>'+
+      '<div><strong>'+esc(p.n)+'</strong><span class="note">'+esc(p.cat)+'</span></div>'+
+      '<div class="qty"><button data-dec="'+id+'" aria-label="Moins">−</button><b>'+cart[id]+'</b><button data-inc="'+id+'" aria-label="Plus">+</button></div></div>'}).join("");
+  $("#layer").innerHTML='<div class="ov" data-close style="justify-content:flex-end;align-items:stretch;padding:0"></div>'+
+    '<aside class="drawer" role="dialog" aria-modal="true" aria-label="Ma sélection">'+
+    '<header><h2>Ma sélection</h2><button class="themebtn" data-close aria-label="Fermer">×</button></header>'+
+    '<div class="dlist">'+(items||'<div class="empty">Votre sélection est vide. Ajoutez des produits depuis le catalogue.</div>')+'</div>'+
+    '<div class="dfoot">'+
+      '<label class="note" for="oname">Votre nom (facultatif)</label><input id="oname" autocomplete="name">'+
+      '<label class="note" for="ocity">Ville de livraison (facultatif)</label><input id="ocity" autocomplete="address-level2">'+
+      '<button class="btn btn-wa" id="send" '+(items?"":"disabled")+'>Envoyer ma commande sur WhatsApp</button>'+
+      '<button class="btn btn-line btn-sm" id="clear" '+(items?"":"disabled")+'>Vider la sélection</button>'+
+      '<p class="note">Message pré-rempli, envoyé au '+PHONE_TXT+'.</p>'+
+    '</div></aside>';
+  locks.modal=true;lock();
 }
+
+/* ---------- événements ---------- */
 document.addEventListener("click",function(e){
   var t=e.target, el;
-  if(el=t.closest("[data-add]")){add(el.dataset.add);if(!el.hasAttribute("data-stay"))return;return}
+  if(el=t.closest("[data-view]")){openViewer(el.dataset.view);return}
+  if(el=t.closest("[data-add]")){add(el.dataset.add);return}
   if(el=t.closest("[data-vid]")){openVideo(el.dataset.vid);return}
   if(el=t.closest("[data-open]")){openProduct(el.dataset.open);return}
   if(el=t.closest("[data-c]")){state.cat=el.dataset.c;renderChips();renderGrid();return}
@@ -480,41 +1005,43 @@ document.addEventListener("click",function(e){
   if(t.closest("#cartBtn")){openCart();return}
   if(t.hasAttribute("data-close")||t.closest(".xbtn")||(t.closest("[data-close]")&&!t.closest(".modal")&&!t.closest(".drawer"))){close();return}
 });
-document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Escape")return;
+  if($("#vlayer").innerHTML){closeLB();return}
+  close();
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&e.target&&e.target.classList&&e.target.classList.contains("m-media")){openViewer(e.target.dataset.view)}
+});
 $("#q").addEventListener("input",function(e){state.q=e.target.value;renderGrid()});
 $("#sort").addEventListener("change",function(e){state.sort=e.target.value;renderGrid()});
-$("#vprev").onclick=function(){$("#vrow").scrollBy({left:-320,behavior:"smooth"})};
-$("#vnext").onclick=function(){$("#vrow").scrollBy({left:320,behavior:"smooth"})};
-$("#copyNum").onclick=function(){try{navigator.clipboard.writeText(PHONE_TXT).then(function(){toast("Numéro copié")},function(){toast(PHONE_TXT)})}catch(e){toast(PHONE_TXT)}};
-$("#cform").addEventListener("submit",function(e){e.preventDefault();var n=$("#cn").value.trim(),m=$("#cm").value.trim();window.open(waLink("Bonjour, "+(n?"je suis "+n+". ":"")+(m||"je souhaite des informations.")),"_blank","noopener")});
-$("#themeBtn").onclick=function(){var r=document.documentElement,dark=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);r.setAttribute("data-theme",dark?"light":"dark")};
+$("#vprev").onclick=function(){$("#vrow").scrollBy({left:-280,behavior:"smooth"})};
+$("#vnext").onclick=function(){$("#vrow").scrollBy({left:280,behavior:"smooth"})};
+$("#copyNum").onclick=function(){try{navigator.clipboard.writeText(PHONE_TXT).then(function(){toast("Numéro copié : "+PHONE_TXT)},function(){toast(PHONE_TXT)})}catch(e){toast(PHONE_TXT)}};
+$("#cform").addEventListener("submit",function(e){e.preventDefault();var n=$("#cn").value.trim(),m=$("#cm").value.trim();window.open(waLink("Bonjour "+BRAND+", "+(n?"je suis "+n+". ":"")+(m||"je souhaite des informations.")),"_blank","noopener")});
+$("#bookOrder").href=waLink(BOOK_ORDER);
+$("#menuBtn").onclick=function(){var m=$("#mnav"),on=m.classList.toggle("on");this.setAttribute("aria-expanded",on?"true":"false")};
+$("#mnav").addEventListener("click",function(e){if(e.target.closest("a")){$("#mnav").classList.remove("on");$("#menuBtn").setAttribute("aria-expanded","false")}});
+(function(){
+  var r=document.documentElement;
+  var saved=null;try{saved=localStorage.getItem("at_theme")}catch(e){}
+  if(saved)r.setAttribute("data-theme",saved);
+  $("#themeBtn").onclick=function(){
+    var dark=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);
+    r.setAttribute("data-theme",dark?"light":"dark");
+    try{localStorage.setItem("at_theme",dark?"light":"dark")}catch(e){}
+  };
+})();
+$("#yr").textContent=new Date().getFullYear();
+
+/* apparition douce au défilement (jamais bloquante si JS limité) */
 renderHero();renderChips();renderGrid();renderVideos();count();
-</script>
-
-
-<script>
-(function () {
-  var canvasWidth = 800;
-  function fitDesktopLayoutOnMobile() {
-    var w = window.innerWidth || document.documentElement.clientWidth;
-    if (w <= 820) {
-      document.body.style.width = canvasWidth + "px";
-      document.body.style.maxWidth = "none";
-      document.body.style.zoom = Math.min(1, w / canvasWidth);
-      document.documentElement.style.overflowX = "hidden";
-      document.body.style.overflowX = "hidden";
-    } else {
-      document.body.style.width = "";
-      document.body.style.maxWidth = "";
-      document.body.style.zoom = "";
-      document.documentElement.style.overflowX = "";
-      document.body.style.overflowX = "";
-    }
-  }
-  fitDesktopLayoutOnMobile();
-  window.addEventListener("resize", fitDesktopLayoutOnMobile, { passive: true });
-  window.addEventListener("orientationchange", fitDesktopLayoutOnMobile, { passive: true });
+(function(){
+  if(typeof IntersectionObserver!=="function"||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  document.documentElement.classList.add("js-anim");
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll("[data-reveal]").forEach(function(el){io.observe(el)});
 })();
 </script>
-
-</body></html>
+</body>
+</html>
